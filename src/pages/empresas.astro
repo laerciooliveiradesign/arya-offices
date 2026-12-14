@@ -1,0 +1,243 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Picture from '../components/Picture.astro';
+import { empresas, segmentos } from '../data/empresas';
+
+const wa = 'https://api.whatsapp.com/send/?phone=5534997730688&text&type=phone_number&app_absent=0&utm_source=site';
+
+const grupos = segmentos
+  .map((s) => ({
+    ...s,
+    empresas: empresas
+      .filter((e) => e.segmento === s.id)
+      .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')),
+  }))
+  .filter((g) => g.empresas.length > 0);
+
+const total = empresas.length;
+const pad = (n: number) => String(n).padStart(2, '0');
+
+// Equilíbrio óptico das marcas: todas ocupam mais ou menos a mesma área,
+// então marcas largas ficam mais baixas e marcas compactas, mais altas.
+const AREA = 8200;
+const logoHeight = (w: number, h: number) => {
+  const ratio = w / h;
+  return Math.round(Math.min(68, Math.max(26, Math.sqrt(AREA / ratio))));
+};
+
+const hostname = (url: string) => url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '');
+---
+<BaseLayout
+  title="Empresas · Arya Offices | Quem trabalha no Arya"
+  description="Conheça as empresas de tecnologia que ocupam o Arya Offices, no Polo Tecnológico Sul de Uberlândia: inteligência artificial, dados, gestão, vendas e serviços de TI."
+  path="/empresas"
+>
+  <Header active="empresas" />
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="page-hero__media"><Picture name="Enscape_2025-07-25-18-19-59" alt="Escritórios do Arya Offices" eager width={1920} height={1080} /></div>
+      <div class="page-hero__veil"></div>
+      <div class="container page-hero__inner">
+        <span class="kicker">Empresas</span>
+        <h1 class="h1">Quem trabalha<br />no Arya.</h1>
+        <p class="page-hero__sub">
+          {total} empresas de base tecnológica dividem o mesmo endereço no Polo Tecnológico Sul de Uberlândia.
+        </p>
+        <nav class="breadcrumb" aria-label="Trilha"><a href="/">Início</a> / <span>Empresas</span></nav>
+      </div>
+    </section>
+
+    <!-- Índice de segmentos -->
+    <section class="section section--dark seg-index-wrap">
+      <div class="container">
+        <div class="seg-intro" data-reveal>
+          <p class="lead seg-intro__lead">
+            Um ecossistema que cresce junto com o <strong>MTI</strong>: empresas de inteligência
+            artificial, dados, gestão, vendas e serviços que trocam experiências no dia a dia do prédio.
+          </p>
+          <nav class="seg-index" aria-label="Segmentos">
+            {grupos.map((g, i) => (
+              <a class="seg-index__item" href={`#${g.id}`}>
+                <span class="seg-index__num">{pad(i + 1)}</span>
+                <span class="seg-index__name">{g.titulo}</span>
+                <span class="seg-index__count">{g.empresas.length}</span>
+              </a>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    {grupos.map((g, i) => (
+      <section class={`section seg ${i % 2 === 0 ? 'section--bordo' : 'section--dark'}`} id={g.id} aria-labelledby={`${g.id}-titulo`}>
+        <div class="container seg__grid">
+          <header class="seg__head" data-reveal>
+            <span class="sec-num">{pad(i + 1)}</span>
+            <h2 class="h3 seg__title" id={`${g.id}-titulo`}>{g.titulo}</h2>
+            <p class="seg__desc">{g.descricao}</p>
+            <span class="seg__count">{g.empresas.length} {g.empresas.length === 1 ? 'empresa' : 'empresas'}</span>
+          </header>
+
+          <ul class="cards" role="list">
+            {g.empresas.map((e, j) => (
+              <li class:list={['card', { 'card--so-marca': !e.resumo && !e.selo && !e.site }]} data-reveal style={`--reveal-delay:${(j % 2) * 0.08}s`}>
+                <div class="card__brand">
+                  {e.logo ? (
+                    <img
+                      src={`/assets/empresas/${e.slug}.webp`}
+                      alt={`Logo da ${e.nome}`}
+                      width={e.logo.w}
+                      height={e.logo.h}
+                      style={`height:${logoHeight(e.logo.w, e.logo.h)}px`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <span class="card__wordmark" aria-hidden="true">{e.nome}</span>
+                  )}
+                </div>
+                <div class="card__body">
+                  {e.selo && <span class="card__selo">{e.selo}</span>}
+                  <h3 class:list={['card__name', { 'sr-only': !e.logo }]}>{e.nome}</h3>
+                  {e.resumo && <p class="card__text">{e.resumo}</p>}
+                  {e.site && (
+                    <a class="card__link" href={e.site} target="_blank" rel="noopener noreferrer" aria-label={`Site da ${e.nome} (abre em nova aba)`}>
+                      {hostname(e.site)}
+                      <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))}
+
+    <!-- CTA -->
+    <section class="section section--light cta-emp">
+      <div class="container container--tight cta-emp__inner" data-reveal>
+        <span class="kicker kicker--center">Faça parte</span>
+        <h2 class="h2">Sua empresa também<br />pode estar aqui.</h2>
+        <p class="cta-emp__lead">
+          Escritórios prontos ou por m² para empresas de base tecnológica, em um prédio feito para conexão.
+        </p>
+        <div class="cta-emp__btns">
+          <a class="btn btn--on-light btn--lg" href="/contato">Agendar uma visita</a>
+          <a class="btn btn--outline-bordo btn--lg" href="/locacoes">Ver os modelos de locação</a>
+        </div>
+        <p class="cta-emp__wa">Prefere conversar agora? <a href={wa} target="_blank" rel="noopener noreferrer">Fale no WhatsApp</a></p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  /* Índice de segmentos */
+  .seg-index-wrap { padding-block: clamp(3.5rem, 2rem + 5vw, 6rem); }
+  .seg-intro { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .seg-intro__lead { color: var(--stone); max-width: 36ch; }
+  .seg-index { display: flex; flex-direction: column; border-top: 1px solid var(--line-cream); }
+  .seg-index__item {
+    display: grid; grid-template-columns: 2.6rem 1fr auto; align-items: baseline; gap: 1rem;
+    padding: 1.05rem 0.25rem; border-bottom: 1px solid var(--line-cream);
+    transition: color var(--t-fast) var(--ease), padding var(--t-med) var(--ease);
+  }
+  .seg-index__num { font-size: 0.78rem; letter-spacing: 0.2em; color: var(--gold); font-weight: 500; }
+  .seg-index__name { font-size: 1.05rem; font-weight: 400; }
+  .seg-index__count { font-size: 0.82rem; color: var(--stone-dim); font-variant-numeric: tabular-nums; }
+  .seg-index__item:hover { color: var(--gold-soft); padding-left: 0.75rem; }
+
+  /* Segmento: cabeçalho à esquerda (fixo ao rolar), cards à direita */
+  .seg__grid { display: grid; grid-template-columns: minmax(240px, 0.7fr) 2fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .seg__head { position: sticky; top: calc(var(--header-h) + 1.5rem); display: flex; flex-direction: column; gap: 0.9rem; }
+  .seg__title { max-width: 14ch; }
+  .seg__desc { color: var(--stone); font-size: 0.98rem; max-width: 34ch; }
+  .seg__count {
+    align-self: flex-start; margin-top: 0.4rem;
+    font-size: var(--fs-kicker); letter-spacing: 0.28em; text-transform: uppercase; color: var(--stone-dim);
+    padding-top: 0.9rem; border-top: 1px solid var(--line-gold-soft);
+  }
+
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(1rem, 2vw, 1.5rem); }
+  .card {
+    display: flex; flex-direction: column;
+    background: rgba(14, 6, 6, 0.55);
+    border: 1px solid var(--line-cream);
+    border-radius: var(--card-shape);
+    overflow: hidden;
+    transition: border-color var(--t-med) var(--ease), transform var(--t-med) var(--ease);
+  }
+  .section--dark .card { background: var(--bordo-deep); }
+  .card:hover { border-color: var(--line-gold); }
+
+  .card__brand {
+    display: flex; align-items: center; justify-content: center;
+    height: clamp(132px, 11vw, 160px);
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--line-cream-soft);
+    position: relative;
+  }
+  /* macron: traço dourado curto sob a marca, assinatura do grafismo Arya */
+  .card__brand::after {
+    content: ""; position: absolute; left: 50%; bottom: -1px; width: 34px; height: 1px;
+    background: var(--gold); transform: translateX(-50%) scaleX(0.4); opacity: 0;
+    transition: transform var(--t-med) var(--ease), opacity var(--t-med) var(--ease);
+  }
+  .card:hover .card__brand::after { transform: translateX(-50%) scaleX(1); opacity: 1; }
+  .card__brand img { width: auto; max-width: 82%; object-fit: contain; }
+  .card__wordmark {
+    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem); font-weight: 300; letter-spacing: 0.01em;
+    text-align: center; color: var(--cream); line-height: 1.2; max-width: 16ch;
+  }
+
+  .card--so-marca .card__body { display: none; }
+  .card--so-marca .card__brand { flex: 1; border-bottom: 0; }
+  .card__body { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.4rem 1.5rem 1.6rem; flex: 1; }
+  .card__selo {
+    align-self: flex-start;
+    font-size: 0.66rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+  }
+  .card__name { font-size: 1.12rem; font-weight: 500; letter-spacing: 0; line-height: 1.3; }
+  .card__text { color: var(--stone); font-size: 0.94rem; line-height: 1.6; }
+  .card__link {
+    margin-top: auto; padding-top: 0.6rem;
+    display: inline-flex; align-items: center; gap: 0.45rem; align-self: flex-start;
+    font-size: 0.78rem; letter-spacing: 0.08em; color: var(--gold-soft);
+    border-bottom: 1px solid var(--line-gold-soft);
+    transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+  }
+  .card__link:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* CTA */
+  .cta-emp__inner { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+  .cta-emp__lead { color: var(--stone-deep); max-width: 46ch; font-size: var(--fs-lead); font-weight: 300; }
+  .cta-emp__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 0.8rem; }
+  .btn--outline-bordo {
+    --btn-fg: var(--bordo);
+    --btn-bg: transparent;
+    --btn-hover-bg: var(--bordo);
+    --btn-hover-fg: var(--ivory);
+    --btn-border: var(--bordo);
+  }
+  .cta-emp__wa { font-size: 0.92rem; color: var(--stone-deep); }
+  .cta-emp__wa a { color: var(--bordo); text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 1080px) {
+    .seg__grid { grid-template-columns: 1fr; }
+    .seg__head { position: static; }
+    .seg__title { max-width: none; }
+  }
+  @media (max-width: 880px) {
+    .seg-intro { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .cards { grid-template-columns: 1fr; }
+    .card__brand { height: 120px; }
+  }
+</style>
