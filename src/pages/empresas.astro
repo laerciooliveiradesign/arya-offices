@@ -24,7 +24,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const AREA = 8200;
 const logoHeight = (w: number, h: number) => {
   const ratio = w / h;
-  return Math.round(Math.min(68, Math.max(26, Math.sqrt(AREA / ratio))));
+  return Math.round(Math.min(56, Math.max(26, Math.sqrt(AREA / ratio))));
 };
 
 const hostname = (url: string) => url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '');
@@ -37,37 +37,27 @@ const hostname = (url: string) => url.replace(/^https?:\/\//, '').replace(/^www\
   <Header active="empresas" />
 
   <main id="main">
-    <section class="page-hero">
-      <div class="page-hero__media"><Picture name="Enscape_2025-07-25-18-19-59" alt="Escritórios do Arya Offices" eager width={1920} height={1080} /></div>
+    <section class="page-hero page-hero--emp">
+      <div class="page-hero__media"><Picture name="estacoes-de-trabalho" alt="Estações de trabalho no Arya Offices" eager width={1600} height={1067} /></div>
       <div class="page-hero__veil"></div>
-      <div class="container page-hero__inner">
-        <span class="kicker">Empresas</span>
-        <h1 class="h1">Quem trabalha<br />no Arya.</h1>
-        <p class="page-hero__sub">
-          {total} empresas de base tecnológica dividem o mesmo endereço no Polo Tecnológico Sul de Uberlândia.
-        </p>
-        <nav class="breadcrumb" aria-label="Trilha"><a href="/">Início</a> / <span>Empresas</span></nav>
-      </div>
-    </section>
-
-    <!-- Índice de segmentos -->
-    <section class="section section--dark seg-index-wrap">
-      <div class="container">
-        <div class="seg-intro" data-reveal>
-          <p class="lead seg-intro__lead">
-            Um ecossistema que cresce junto com o <strong>MTI</strong>: empresas de inteligência
-            artificial, dados, gestão, vendas e serviços que trocam experiências no dia a dia do prédio.
+      <div class="container page-hero__inner hero-emp">
+        <div class="hero-emp__text">
+          <span class="kicker">Empresas</span>
+          <h1 class="h1">Quem trabalha no Arya</h1>
+          <p class="page-hero__sub">
+            {total} empresas de base tecnológica dividem o mesmo endereço no Polo Tecnológico Sul de Uberlândia.
           </p>
-          <nav class="seg-index" aria-label="Segmentos">
-            {grupos.map((g, i) => (
-              <a class="seg-index__item" href={`#${g.id}`}>
-                <span class="seg-index__num">{pad(i + 1)}</span>
-                <span class="seg-index__name">{g.titulo}</span>
-                <span class="seg-index__count">{g.empresas.length}</span>
-              </a>
-            ))}
-          </nav>
+          <nav class="breadcrumb" aria-label="Trilha"><a href="/">Início</a> / <span>Empresas</span></nav>
         </div>
+        <nav class="seg-index" aria-label="Segmentos">
+          {grupos.map((g, i) => (
+            <a class="seg-index__item" href={`#${g.id}`}>
+              <span class="seg-index__num">{pad(i + 1)}</span>
+              <span class="seg-index__name">{g.titulo}</span>
+              <span class="seg-index__count">{g.empresas.length}</span>
+            </a>
+          ))}
+        </nav>
       </div>
     </section>
 
@@ -121,7 +111,7 @@ const hostname = (url: string) => url.replace(/^https?:\/\//, '').replace(/^www\
     <section class="section section--light cta-emp">
       <div class="container container--tight cta-emp__inner" data-reveal>
         <span class="kicker kicker--center">Faça parte</span>
-        <h2 class="h2">Sua empresa também<br />pode estar aqui.</h2>
+        <h2 class="h2 cta-emp__title">Sua empresa também pode estar aqui</h2>
         <p class="cta-emp__lead">
           Escritórios prontos ou por m² para empresas de base tecnológica, em um prédio feito para conexão.
         </p>
@@ -138,20 +128,26 @@ const hostname = (url: string) => url.replace(/^https?:\/\//, '').replace(/^www\
 </BaseLayout>
 
 <style>
-  /* Índice de segmentos */
-  .seg-index-wrap { padding-block: clamp(3.5rem, 2rem + 5vw, 6rem); }
-  .seg-intro { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
-  .seg-intro__lead { color: var(--stone); max-width: 36ch; }
-  .seg-index { display: flex; flex-direction: column; border-top: 1px solid var(--line-cream); }
-  .seg-index__item {
-    display: grid; grid-template-columns: 2.6rem 1fr auto; align-items: baseline; gap: 1rem;
-    padding: 1.05rem 0.25rem; border-bottom: 1px solid var(--line-cream);
-    transition: color var(--t-fast) var(--ease), padding var(--t-med) var(--ease);
+  /* Hero compacto: título em uma linha e, embaixo, a faixa com os segmentos */
+  .page-hero--emp { min-height: clamp(420px, 300px + 22vw, 560px); }
+  .page-hero--emp .page-hero__veil {
+    background:
+      linear-gradient(180deg, rgba(14,6,6,0.6) 0%, rgba(14,6,6,0.45) 40%, rgba(14,6,6,0.92) 100%),
+      linear-gradient(90deg, rgba(14,6,6,0.35) 0%, transparent 60%);
   }
+  .hero-emp { display: flex; flex-direction: column; gap: clamp(2rem, 4vw, 3rem); }
+  .seg-index { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-cream); }
+  .seg-index__item {
+    display: flex; flex-direction: column; gap: 0.35rem;
+    padding: 1.1rem 1.25rem 0.2rem; border-left: 1px solid var(--line-cream-soft);
+    transition: color var(--t-fast) var(--ease), background var(--t-med) var(--ease);
+  }
+  .seg-index__item:first-child { border-left: 0; padding-left: 0; }
   .seg-index__num { font-size: 0.78rem; letter-spacing: 0.2em; color: var(--gold); font-weight: 500; }
-  .seg-index__name { font-size: 1.05rem; font-weight: 400; }
-  .seg-index__count { font-size: 0.82rem; color: var(--stone-dim); font-variant-numeric: tabular-nums; }
-  .seg-index__item:hover { color: var(--gold-soft); padding-left: 0.75rem; }
+  .seg-index__name { font-size: 1rem; font-weight: 400; line-height: 1.35; }
+  .seg-index__count { font-size: 0.8rem; color: var(--stone); font-variant-numeric: tabular-nums; }
+  .seg-index__count::after { content: " empresas"; }
+  .seg-index__item:hover { color: var(--gold-soft); }
 
   /* Segmento: cabeçalho à esquerda (fixo ao rolar), cards à direita */
   .seg__grid { display: grid; grid-template-columns: minmax(240px, 0.7fr) 2fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
@@ -216,6 +212,7 @@ const hostname = (url: string) => url.replace(/^https?:\/\//, '').replace(/^www\
 
   /* CTA */
   .cta-emp__inner { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+  .cta-emp__title { max-width: 18ch; text-wrap: balance; }
   .cta-emp__lead { color: var(--stone-deep); max-width: 46ch; font-size: var(--fs-lead); font-weight: 300; }
   .cta-emp__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 0.8rem; }
   .btn--outline-bordo {
@@ -234,7 +231,12 @@ const hostname = (url: string) => url.replace(/^https?:\/\//, '').replace(/^www\
     .seg__title { max-width: none; }
   }
   @media (max-width: 880px) {
-    .seg-intro { grid-template-columns: 1fr; }
+    .seg-index { grid-template-columns: 1fr; }
+    .seg-index__item {
+      display: grid; grid-template-columns: 2.4rem 1fr auto; align-items: baseline; gap: 1rem;
+      padding: 0.85rem 0; border-left: 0; border-bottom: 1px solid var(--line-cream);
+    }
+    .seg-index__count::after { content: none; }
   }
   @media (max-width: 640px) {
     .cards { grid-template-columns: 1fr; }

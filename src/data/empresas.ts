@@ -1,7 +1,7 @@
 // Empresas que ocupam o Arya Offices (página /empresas).
 //
 // Para incluir ou atualizar uma empresa:
-//  - logo: arquivo em public/assets/empresas/{slug}.webp (versão clara, fundo transparente),
+//  - logo: arquivo em public/assets/empresas/{slug}.webp (versão clara/branca, fundo transparente),
 //    com largura e altura reais do arquivo em logoW/logoH (servem para equilibrar o tamanho visual).
 //    Sem logo, a página mostra o nome da empresa no lugar.
 //  - site: endereço completo (https://...). Sem site, o link não aparece.
@@ -42,7 +42,7 @@ export const segmentos: Segmento[] = [
   {
     id: 'servicos',
     titulo: 'Serviços de TI, energia e agro',
-    descricao: 'Infraestrutura, manutenção e tecnologia aplicada a energia e ao campo.',
+    descricao: 'Desenvolvimento de software, engenharia e facilities, energia solar e tecnologia para o campo.',
   },
 ];
 
@@ -53,7 +53,7 @@ export const empresas: Empresa[] = [
     slug: 'atom',
     segmento: 'ia-dados',
     resumo:
-      'Plataforma que une inteligência artificial e automação para empresas de serviço em campo: planeja rotas, acompanha a operação em tempo real, organiza estoques e atende clientes. São mais de 12 anos de experiência.',
+      'Plataforma que une inteligência artificial e automação para empresas de serviço em campo: planeja rotas, acompanha a operação em tempo real, organiza estoques e atende clientes.',
     logo: { w: 559, h: 220 },
   },
   {
@@ -61,7 +61,8 @@ export const empresas: Empresa[] = [
     slug: 'mitra',
     segmento: 'ia-dados',
     resumo:
-      'Plataforma de inteligência artificial corporativa que conecta sistemas, constrói aplicações personalizadas e implanta agentes autônomos que executam processos de ponta a ponta.',
+      'Plataforma de IA corporativa: conecta ERP, CRM e dados, cria aplicações sob medida e agentes que executam processos.',
+    site: 'https://mitralab.io',
     logo: { w: 640, h: 185 },
     selo: 'No Arya enquanto conclui a sede própria',
   },
@@ -70,7 +71,8 @@ export const empresas: Empresa[] = [
     slug: 'powerofdata',
     segmento: 'ia-dados',
     resumo:
-      'Acelera a inteligência de dados nas empresas com tecnologia de fácil adoção, time especializado e metodologia própria. Instalou no Arya o seu Centro de Pesquisa, Desenvolvimento e Inovação em Uberlândia.',
+      'Dados e IA para bancos, fintechs, varejo, indústria e agro: engenharia de dados, motor de decisão e agentes de vendas. A unidade de Uberlândia fica no Arya; a matriz, em Alphaville.',
+    site: 'https://powerofdata.ai',
     logo: { w: 640, h: 84 },
     selo: 'Primeira empresa do Arya',
   },
@@ -79,7 +81,8 @@ export const empresas: Empresa[] = [
     slug: 'xtrategie',
     segmento: 'ia-dados',
     resumo:
-      'Inteligência de mercado desde 2009, com mais de 1.000 projetos no Brasil e no exterior. Usa ciência de dados e automação para traduzir a voz do mercado em análises e projeções de tendências.',
+      'Software para vendas e relacionamento com o cliente: inteligência de mercado, incentivo de vendas para empresas como Algar e Grupo Martins e o app XBusiness.',
+    site: 'https://xtrategie.com.br',
     logo: { w: 640, h: 120 },
   },
 
@@ -89,20 +92,23 @@ export const empresas: Empresa[] = [
     slug: 'alianzo',
     segmento: 'gestao',
     resumo:
-      'Ecossistema de gestão empresarial: auditoria independente, BPO contábil, consultoria, reforma tributária, estruturação societária, M&A e serviços financeiros, com a tecnologia no centro das entregas.',
+      'Gestão para médias e grandes empresas: auditoria, BPO contábil, planejamento tributário e fusões e aquisições. Sede em Goiânia, com unidade nova no Triângulo Mineiro.',
+    site: 'https://alianzo.com.br',
     logo: { w: 640, h: 128 },
   },
   {
     nome: 'L&P Gestão de Negócios',
     slug: 'lp-gestao',
     segmento: 'gestao',
+    resumo: 'Serviços de escritório e apoio administrativo para empresas.',
   },
   {
     nome: 'Neuon',
     slug: 'neuon',
     segmento: 'gestao',
     resumo:
-      'Consultoria, ERP, desenvolvimento e sustentação de sistemas, agora também com Business Intelligence, automação, integrações e produtos digitais próprios.',
+      'Consultoria e software house: ERP e processos, orçamento e CAPEX, painéis, sistemas sob medida e IA na gestão. É canal oficial da Mitra.',
+    site: 'https://neuon.com.br',
     logo: { w: 640, h: 112 },
   },
   {
@@ -113,6 +119,13 @@ export const empresas: Empresa[] = [
       'Parceira homologada da Sankhya: implanta, dá suporte e evolui o ERP, com automação de processos, integração de sistemas e indicadores de gestão.',
     logo: { w: 640, h: 157 },
   },
+  {
+    nome: 'Venter',
+    slug: 'venter',
+    segmento: 'gestao',
+    resumo: 'Consultoria em gestão empresarial.',
+    logo: { w: 640, h: 112 },
+  },
 
   // ── Vendas, e-commerce e marketing
   {
@@ -120,7 +133,8 @@ export const empresas: Empresa[] = [
     slug: 'congresse-me',
     segmento: 'vendas',
     resumo:
-      'Plataforma para criar eventos, congressos, webinars, cursos e comunidades, acompanhando cada participante da captação do lead à venda de ingressos e produtos.',
+      'Plataforma para criar, vender e gerenciar eventos, congressos, cursos e webinars, com inscrição, pagamento, transmissão e certificados.',
+    site: 'https://congresseme.com',
     logo: { w: 469, h: 220 },
   },
   {
@@ -128,7 +142,8 @@ export const empresas: Empresa[] = [
     slug: 'maestria',
     segmento: 'vendas',
     resumo:
-      'Produtora 100% digital e remota que faz filmes com inteligência artificial para clientes de todo o Brasil.',
+      'Produtora que faz comerciais, filmes institucionais e conteúdo para redes sociais com IA generativa e direção de cinema.',
+    site: 'https://fazcommaestria.com.br',
     logo: { w: 450, h: 220 },
   },
   {
@@ -136,7 +151,8 @@ export const empresas: Empresa[] = [
     slug: 'rs-solucoes-digitais',
     segmento: 'vendas',
     resumo:
-      'Há mais de 15 anos estrutura operações digitais que vendem: loja virtual, marketplaces, ERP, logística, tráfego e capacitação de equipes. Já atendeu mais de 500 empresas.',
+      'Ajuda empresas a vender pela internet: loja virtual, marketplace, ERP, logística e treinamento. Sede em Uberaba.',
+    site: 'https://rssolucoesdigitais.com.br',
     logo: { w: 557, h: 220 },
   },
   {
@@ -144,43 +160,58 @@ export const empresas: Empresa[] = [
     slug: 'sejavista',
     segmento: 'vendas',
     resumo:
-      'Tecnologia e gestão para vender ao governo. O app Vista Tech organiza editais, documentos, prazos e contratos, e o Vista Prime conduz a operação de licitações como BPO.',
+      'Assessoria e software para licitações e contratos públicos (Vista Tech) e treinamentos (Vista Learn), para empresas que vendem ao governo.',
+    site: 'https://sejavista.com.br',
     logo: { w: 640, h: 199 },
-  },
-  {
-    nome: 'Venter Soluções Comerciais',
-    slug: 'venter',
-    segmento: 'vendas',
   },
   {
     nome: 'Zydon',
     slug: 'zydon',
     segmento: 'vendas',
     resumo:
-      'Plataforma de e-commerce B2B integrada aos sistemas de gestão, que ajuda indústrias e distribuidoras a digitalizar as vendas e otimizar o processo comercial.',
+      'Plataforma de vendas B2B com IA para indústrias e distribuidoras: vendedor de IA no WhatsApp, loja B2B e integração com ERP.',
+    site: 'https://zydon.com.br',
     logo: { w: 640, h: 159 },
     selo: 'No Arya enquanto conclui a sede própria',
   },
 
   // ── Serviços de TI, energia e agro
   {
+    nome: 'Biopayments',
+    slug: 'biopayments',
+    segmento: 'servicos',
+    resumo: 'Desenvolvimento de software e consultoria em tecnologia da informação.',
+    logo: { w: 640, h: 116 },
+  },
+  {
     nome: 'iCrop',
     slug: 'icrop',
     segmento: 'servicos',
+    resumo:
+      'Tecnologia para o agro: gestão de irrigação e uso da água, com estações meteorológicas próprias e IA. Atende produtores e empresas como SLC, Bayer e Corteva.',
+    site: 'https://icrop.com.br',
+    logo: { w: 594, h: 220 },
   },
   {
     nome: 'MTI',
     slug: 'mti',
     segmento: 'servicos',
+    resumo:
+      'Engenharia e facilities: manutenção de geradores, motores e baterias, obras e estruturas metálicas.',
+    logo: { w: 427, h: 220 },
   },
   {
     nome: 'Solare Energias Renováveis',
     slug: 'solare',
     segmento: 'servicos',
+    resumo: 'Instalação de sistemas de energia solar com baterias.',
+    logo: { w: 640, h: 145 },
   },
   {
     nome: 'Techsphere',
     slug: 'techsphere',
     segmento: 'servicos',
+    resumo: 'Desenvolvimento de software.',
+    logo: { w: 640, h: 80 },
   },
 ];
