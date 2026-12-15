@@ -16,7 +16,6 @@ const grupos = segmentos
   }))
   .filter((g) => g.empresas.length > 0);
 
-const total = empresas.length;
 const pad = (n: number) => String(n).padStart(2, '0');
 
 // Equilíbrio óptico das marcas: todas ocupam mais ou menos a mesma área,
@@ -45,7 +44,7 @@ const hostname = (url: string) => url.replace(/^https?:\/\//, '').replace(/^www\
           <span class="kicker">Empresas</span>
           <h1 class="h1">Quem trabalha no Arya</h1>
           <p class="page-hero__sub">
-            {total} empresas de base tecnológica dividem o mesmo endereço no Polo Tecnológico Sul de Uberlândia.
+            Conheça as empresas de base tecnológica que dividem o mesmo endereço no Polo Tecnológico Sul de Uberlândia.
           </p>
           <nav class="breadcrumb" aria-label="Trilha"><a href="/">Início</a> / <span>Empresas</span></nav>
         </div>

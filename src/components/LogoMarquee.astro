@@ -1,0 +1,98 @@
+---
+// Faixa com as marcas das empresas do Arya passando (usada na home, logo abaixo da hero).
+// Lê a mesma lista da página /empresas (src/data/empresas.ts): marca nova lá aparece aqui sozinha.
+// Só entram empresas que já têm logo.
+import { empresas } from '../data/empresas';
+
+const marcas = empresas
+  .filter((e) => e.logo)
+  .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+
+// Mesmo equilíbrio óptico da página /empresas, numa escala menor.
+const AREA = 2600;
+const altura = (w: number, h: number) =>
+  Math.round(Math.min(34, Math.max(16, Math.sqrt(AREA / (w / h)))));
+---
+<section class="marcas" aria-label="Empresas que trabalham no Arya">
+  <div class="container marcas__head">
+    <span class="kicker">Quem já está no Arya</span>
+    <a class="marcas__link" href="/empresas">
+      Conheça as empresas
+      <svg viewBox="0 0 24 12" width="18" height="9" aria-hidden="true"><line x1="0" y1="6" x2="20" y2="6" stroke="currentColor" stroke-width="1"/><polyline points="15,1 21,6 15,11" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+    </a>
+  </div>
+
+  <div class="marcas__viewport">
+    <ul class="marcas__track" role="list">
+      {[0, 1].map((copia) =>
+        marcas.map((e) => (
+          <li class="marcas__item" aria-hidden={copia === 1 ? 'true' : undefined}>
+            <img
+              src={`/assets/empresas/${e.slug}.webp`}
+              alt={copia === 0 ? e.nome : ''}
+              width={e.logo!.w}
+              height={e.logo!.h}
+              style={`height:${altura(e.logo!.w, e.logo!.h)}px`}
+              loading="lazy"
+              decoding="async"
+            />
+          </li>
+        ))
+      )}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .marcas {
+    background: var(--black);
+    border-top: 1px solid var(--line-gold-soft);
+    border-bottom: 1px solid var(--line-cream-soft);
+    padding-block: clamp(1.6rem, 1.2rem + 1.5vw, 2.4rem);
+  }
+  .marcas__head {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    margin-bottom: clamp(1.2rem, 1rem + 1vw, 1.8rem);
+  }
+  .marcas__link {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.74rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold);
+    transition: color var(--t-fast) var(--ease);
+  }
+  .marcas__link:hover { color: var(--gold-soft); }
+  .marcas__link svg { transition: transform var(--t-med) var(--ease); }
+  .marcas__link:hover svg { transform: translateX(3px); }
+
+  /* Esmaece as bordas para as marcas entrarem e saírem suavemente */
+  .marcas__viewport {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marcas__track {
+    display: flex; align-items: center; width: max-content;
+    animation: marcas-passa 60s linear infinite;
+  }
+  .marcas__viewport:hover .marcas__track { animation-play-state: paused; }
+  .marcas__item {
+    flex: none; display: flex; align-items: center;
+    padding-inline: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+    opacity: 0.78;
+    transition: opacity var(--t-fast) var(--ease);
+  }
+  .marcas__item:hover { opacity: 1; }
+  .marcas__item img { width: auto; max-width: none; }
+
+  @keyframes marcas-passa {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* Quem prefere menos movimento: faixa parada, com rolagem lateral */
+  @media (prefers-reduced-motion: reduce) {
+    .marcas__track { animation: none; }
+    .marcas__viewport { overflow-x: auto; }
+    .marcas__item[aria-hidden='true'] { display: none; }
+  }
+</style>
