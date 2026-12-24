@@ -89,10 +89,16 @@ const outros = modelos.filter((o) => o.slug !== m.slug);
           {m.nota && <p class="lp-det__note">{m.nota}</p>}
         </div>
 
-        <div class:list={['lp-gal', { 'lp-gal--two': m.fotos.length === 2 }]} data-reveal>
+        <div class:list={['lp-gal', { 'lp-gal--two': m.fotos.length === 2, 'lp-gal--mista': m.fotos.some((f) => f.vertical) }]} data-reveal>
           {m.fotos.map((f) => (
-            <figure class="lp-gal__shot framed">
-              <Picture name={f.name} alt={f.label} width={900} height={640} />
+            <figure class:list={['lp-gal__shot', 'framed', { 'lp-gal__shot--v': f.vertical }]}>
+              <Picture
+                name={f.name}
+                alt={f.alt ?? f.label}
+                width={f.vertical ? 1067 : 1600}
+                height={f.vertical ? 1600 : 1067}
+                sizes={f.vertical ? '(max-width: 880px) 92vw, 400px' : undefined}
+              />
               <figcaption>{f.label}</figcaption>
             </figure>
           ))}
@@ -156,6 +162,7 @@ const outros = modelos.filter((o) => o.slug !== m.slug);
     color: var(--stone-dim); margin-bottom: 1.1rem;
   }
   .lp-det__list ul { display: flex; flex-direction: column; gap: 0.85rem; }
+  .lp-det__lists--one { grid-template-columns: 1fr; }
   .lp-det__lists--one ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem clamp(2rem, 5vw, 5rem); }
   .incluso { display: flex; align-items: baseline; gap: 0.75rem; font-size: 1rem; line-height: 1.5; }
   .incluso__mark { width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg) translateY(-2px); flex: none; }
@@ -178,6 +185,10 @@ const outros = modelos.filter((o) => o.slug !== m.slug);
   .lp-gal--two { grid-template-columns: repeat(2, 1fr); }
   .lp-gal__shot { margin-bottom: var(--frame-offset); }
   .lp-gal__shot :global(img) { width: 100%; height: clamp(220px, 26vw, 340px); object-fit: cover; }
+  /* deitada, em pé, deitada: larguras proporcionais, mesma altura, sem cortar */
+  .lp-gal--mista { grid-template-columns: 9fr 4fr 9fr; gap: 2.25rem; }
+  .lp-gal--mista .lp-gal__shot :global(img) { height: auto; aspect-ratio: 3 / 2; }
+  .lp-gal--mista .lp-gal__shot--v :global(img) { aspect-ratio: 2 / 3; }
   .lp-gal__shot figcaption {
     position: relative; z-index: 1;
     margin-top: 0.7rem; font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone);
@@ -212,7 +223,8 @@ const outros = modelos.filter((o) => o.slug !== m.slug);
 
   @media (max-width: 880px) {
     .lp-det__lists, .lp-det__lists--one ul { grid-template-columns: 1fr; }
-    .lp-gal, .lp-gal--two { grid-template-columns: 1fr; }
+    .lp-gal, .lp-gal--two, .lp-gal--mista { grid-template-columns: 1fr; }
+    .lp-gal--mista .lp-gal__shot--v :global(img) { aspect-ratio: 4 / 5; }
     .lp-det__foot { justify-content: flex-start; }
     .lp-outros__list { grid-template-columns: 1fr; }
   }

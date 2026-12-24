@@ -7,7 +7,8 @@
 
 export type Pergunta = { p: string; r: string };
 export type Lista = { titulo: string; itens: string[] };
-export type Foto = { name: string; label: string };
+/** label = legenda; alt = descrição para leitores de tela e Google; vertical = foto em pé */
+export type Foto = { name: string; label: string; alt?: string; vertical?: boolean };
 
 export type Modelo = {
   /** usado em /contato?modelo=... e como âncora na visão geral */
@@ -86,9 +87,9 @@ export const modelos: Modelo[] = [
     nota:
       'Uso como escritório ou sala de reuniões, sem varejo ou atendimento frequente ao público. Não inclui vaga de garagem nem depósito.',
     fotos: [
-      { name: 'salas-privativas', label: 'Sala mobiliada' },
+      { name: 'estacoes-de-trabalho', label: 'Sala mobiliada', alt: 'Sala corporativa mobiliada, com mesa longa, cadeiras e divisórias de vidro' },
       { name: 'vista-externa', label: 'Vista externa' },
-      { name: 'locacoes-hero', label: 'Estações de trabalho' },
+      { name: 'lobby-corporativo', label: 'Estações de trabalho', alt: 'Corredor com salas de vidro e estações de trabalho dos dois lados' },
     ],
     cta: 'Quero uma sala pronta',
     faq: [
@@ -145,8 +146,9 @@ export const modelos: Modelo[] = [
     ],
     condicoes: ['Pavimentos 3, 4 e 5'],
     fotos: [
-      { name: 'lobby-corporativo', label: 'Lobby corporativo' },
-      { name: 'ambientes-integrados', label: 'Ambientes integrados' },
+      { name: 'm2-home', label: 'Planta ampla', alt: 'Laje corporativa ampla e sem divisórias, entregue sem acabamento' },
+      { name: 'laje-vista', label: 'Vista da laje', alt: 'Laje corporativa vazia, com janelas em dois lados e vista para a cidade', vertical: true },
+      { name: 'laje-elevadores', label: 'Acesso pelos elevadores', alt: 'Laje corporativa no 5º andar, com dois elevadores e teto de concreto aparente' },
     ],
     cta: 'Quero uma laje por m²',
     faq: [
