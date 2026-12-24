@@ -270,7 +270,7 @@ export const modelos: Modelo[] = [
       'Os participantes fazem cadastro: a lista é enviada com 24h de antecedência e a entrada é por reconhecimento facial na recepção.',
     fotos: [
       { name: 'experiencia', label: 'Sala de reunião' },
-      { name: 'salas-privativas', label: 'Sala com TV' },
+      { name: 'sala-de-treinamento', label: 'Sala de treinamento', alt: 'Sala de treinamento com mesa longa, cadeiras dos dois lados e projetor no teto' },
     ],
     cta: 'Quero reservar uma sala',
     faq: [
