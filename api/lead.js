@@ -4,7 +4,7 @@
 //
 // Os endereços NÃO ficam no código: vêm das variáveis de ambiente do projeto arya-offices na Vercel:
 //  - ARYA_LEADS_WEBHOOK_URL: Casa Turquesa
-//  - MITRA_LEADS_WEBHOOK_URL e MITRA_LEADS_TOKEN: Mitra (o token vai no cabeçalho Authorization)
+//  - MITRA_LEADS_WEBHOOK_URL e MITRA_LEADS_TOKEN: Mitra (o token vai no campo `token` do corpo)
 // Destino sem variável é pulado (o e-mail via Formspree segue normal).
 import { randomUUID } from 'node:crypto';
 
@@ -64,15 +64,24 @@ export default async function handler(req, res) {
 }
 
 async function enviar({ nome, url, token }, payload) {
+  const mitra = nome === 'mitra';
   try {
     const r = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(8000),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(token ? { token, ...payload } : payload),
+      signal: AbortSignal.timeout(mitra ? 20000 : 8000),
     });
-    if (!r.ok) console.error(`[lead] ${nome} respondeu`, r.status);
-    return r.ok;
+    if (!r.ok) {
+      console.error(`[lead] ${nome} respondeu`, r.status);
+      return false;
+    }
+    // o Mitra pode responder 200 e recusar no corpo (ex.: token errado): só vale com ok: true
+    if (mitra && !/ok\\?"\s*:\s*true/.test(await r.text())) {
+      console.error('[lead] mitra não gravou o lead');
+      return false;
+    }
+    return true;
   } catch (err) {
     console.error(`[lead] falha ao chamar ${nome}:`, err && err.message);
     return false;
