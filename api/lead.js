@@ -1,11 +1,15 @@
-// Recebe o formulário de contato do site e repassa o lead para o webhook de leads
-// do sistema da Casa Turquesa (empresa ARYA Offices → Conexões → Webhook de leads).
+// Recebe o formulário de contato do site e repassa o lead para:
+//  1. o webhook de leads do sistema da Casa Turquesa (empresa ARYA Offices → Conexões → Webhook de leads);
+//  2. o CRM do Arya no Mitra, que responde pelo WhatsApp oficial e avisa a equipe.
 //
-// O endereço do webhook NÃO fica no código: vem da variável de ambiente
-// ARYA_LEADS_WEBHOOK_URL, configurada no projeto arya-offices na Vercel.
-// Sem a variável, a função só responde e não envia nada (o e-mail via Formspree segue normal).
+// Os endereços NÃO ficam no código: vêm das variáveis de ambiente do projeto arya-offices na Vercel:
+//  - ARYA_LEADS_WEBHOOK_URL: Casa Turquesa
+//  - MITRA_LEADS_WEBHOOK_URL e MITRA_LEADS_TOKEN: Mitra (o token vai no cabeçalho Authorization)
+// Destino sem variável é pulado (o e-mail via Formspree segue normal).
+import { randomUUID } from 'node:crypto';
 
-const CAMPOS = ['nome', 'email', 'telefone', 'empresa', 'modelo', 'mensagem', 'pagina_origem'];
+const ORIGEM = ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+const CAMPOS = ['nome', 'email', 'telefone', 'empresa', 'modelo', 'mensagem', 'pagina_origem', ...ORIGEM];
 const LIMITE = 4000; // caracteres por campo
 
 export default async function handler(req, res) {
@@ -30,13 +34,17 @@ export default async function handler(req, res) {
     return res.status(400).json({ ok: false, erro: 'Nome e e-mail válidos são obrigatórios.' });
   }
 
-  const webhook = process.env.ARYA_LEADS_WEBHOOK_URL;
-  if (!webhook) {
-    console.warn('[lead] ARYA_LEADS_WEBHOOK_URL não configurada; lead não repassado ao CRM.');
+  const destinos = [
+    { nome: 'casa-turquesa', url: process.env.ARYA_LEADS_WEBHOOK_URL },
+    { nome: 'mitra', url: process.env.MITRA_LEADS_WEBHOOK_URL, token: process.env.MITRA_LEADS_TOKEN },
+  ].filter((d) => d.url);
+  if (!destinos.length) {
+    console.warn('[lead] nenhum destino configurado; lead não repassado ao CRM.');
     return res.status(202).json({ ok: true, crm: false });
   }
 
   const payload = {
+    id: randomUUID(), // o mesmo nos dois sistemas; reenvio não duplica
     source: 'site',
     page: lead.pagina_origem || '/contato',
     name: lead.nome,
@@ -47,21 +55,26 @@ export default async function handler(req, res) {
     message: lead.mensagem || '',
     created_at: new Date().toISOString(),
   };
+  // de qual anúncio a pessoa veio
+  for (const campo of ORIGEM) if (lead[campo]) payload[campo] = lead[campo];
 
+  const envios = await Promise.all(destinos.map((d) => enviar(d, payload)));
+  const crm = envios.some(Boolean);
+  return res.status(crm ? 200 : 502).json({ ok: crm, crm });
+}
+
+async function enviar({ nome, url, token }, payload) {
   try {
-    const r = await fetch(webhook, {
+    const r = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(8000),
     });
-    if (!r.ok) {
-      console.error('[lead] webhook respondeu', r.status);
-      return res.status(502).json({ ok: false, crm: false });
-    }
-    return res.status(200).json({ ok: true, crm: true });
+    if (!r.ok) console.error(`[lead] ${nome} respondeu`, r.status);
+    return r.ok;
   } catch (err) {
-    console.error('[lead] falha ao chamar o webhook:', err && err.message);
-    return res.status(502).json({ ok: false, crm: false });
+    console.error(`[lead] falha ao chamar ${nome}:`, err && err.message);
+    return false;
   }
 }

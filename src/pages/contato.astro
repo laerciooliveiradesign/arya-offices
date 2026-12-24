@@ -53,8 +53,8 @@ const mapsEmbed = 'https://www.google.com/maps?q=Polo+Tecnol%C3%B3gico+Sul,+Bair
                 <label for="email">E-mail</label>
               </div>
               <div class="field">
-                <input type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder=" " />
-                <label for="telefone">Telefone</label>
+                <input type="tel" id="telefone" name="telefone" required autocomplete="tel" inputmode="tel" placeholder=" " />
+                <label for="telefone">WhatsApp com DDD</label>
               </div>
             </div>
             <div class="field">
@@ -82,6 +82,11 @@ const mapsEmbed = 'https://www.google.com/maps?q=Polo+Tecnol%C3%B3gico+Sul,+Bair
               <span>Enviar mensagem</span>
               <svg viewBox="0 0 24 12" width="22" height="11" aria-hidden="true"><line x1="0" y1="6" x2="20" y2="6" stroke="currentColor" stroke-width="1"/><polyline points="15,1 21,6 15,11" fill="none" stroke="currentColor" stroke-width="1"/></svg>
             </button>
+
+            <p class="cform__aviso">
+              Ao enviar, você aceita receber nosso contato por WhatsApp, telefone ou e-mail.
+              Veja a <a href="/privacidade">política de privacidade</a>.
+            </p>
 
             <p class="cform__status" data-status role="status" aria-live="polite"></p>
           </form>
@@ -170,6 +175,8 @@ const mapsEmbed = 'https://www.google.com/maps?q=Polo+Tecnol%C3%B3gico+Sul,+Bair
     transform: translateY(-1.5rem); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold);
   }
   .field .opt { text-transform: none; letter-spacing: 0; color: var(--stone-dim); }
+  .cform__aviso { margin-top: 14px; font-size: 0.85rem; line-height: 1.5; color: var(--stone); }
+  .cform__aviso a { text-decoration: underline; text-underline-offset: 3px; }
   .field--select::after {
     content: ""; position: absolute; right: 4px; top: 1.15rem;
     width: 8px; height: 8px; border-right: 1.5px solid var(--gold); border-bottom: 1.5px solid var(--gold);
@@ -227,12 +234,21 @@ const mapsEmbed = 'https://www.google.com/maps?q=Polo+Tecnol%C3%B3gico+Sul,+Bair
   const enviaParaCRM = (fd: FormData) => {
     const dados: Record<string, string> = {};
     fd.forEach((v, k) => { dados[k] = v.toString(); });
+    // de qual anúncio a pessoa veio (gclid/utm), lido do endereço em Tracking.astro
+    Object.assign(dados, (window as any).aryaOrigem || {});
     fetch('/api/lead', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(dados),
       keepalive: true,
     }).catch(() => {});
+  };
+
+  // aceita número brasileiro com DDD (10 ou 11 dígitos, com ou sem 55) ou internacional com +
+  const telefoneValido = (v: string) => {
+    const n = v.replace(/\D/g, '');
+    if (v.trim().startsWith('+') && !n.startsWith('55')) return n.length >= 8 && n.length <= 15;
+    return /^(55)?[1-9]\d9?\d{8}$/.test(n);
   };
 
   form?.addEventListener('submit', async (e) => {
@@ -271,6 +287,12 @@ const mapsEmbed = 'https://www.google.com/maps?q=Polo+Tecnol%C3%B3gico+Sul,+Bair
     if (!(obrig.get('nome') || '').toString().trim() || !(obrig.get('email') || '').toString().trim()) {
       statusEl.className = 'cform__status err';
       statusEl.textContent = 'Preencha ao menos nome e e-mail.';
+      return;
+    }
+    // a resposta sai pelo WhatsApp, então o número precisa ter DDD
+    if (!telefoneValido((obrig.get('telefone') || '').toString())) {
+      statusEl.className = 'cform__status err';
+      statusEl.textContent = 'Informe seu WhatsApp com DDD.';
       return;
     }
 
