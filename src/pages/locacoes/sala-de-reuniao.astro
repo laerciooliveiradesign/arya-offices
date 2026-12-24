@@ -1,0 +1,9 @@
+---
+// Landing page do modelo "sala-de-reuniao" (destino dos anúncios do Google Ads).
+// Conteúdo em src/data/locacoes.ts; layout em components/locacoes/ModeloLanding.astro.
+import ModeloLanding from '../../components/locacoes/ModeloLanding.astro';
+import { modelos } from '../../data/locacoes';
+
+const modelo = modelos.find((m) => m.slug === 'sala-de-reuniao')!;
+---
+<ModeloLanding modelo={modelo} />

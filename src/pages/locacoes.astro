@@ -1,236 +1,21 @@
 ---
+// Visão geral das locações: um pouco de cada modelo, com link para a landing page de cada um.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Picture from '../components/Picture.astro';
+import Ocupar from '../components/locacoes/Ocupar.astro';
+import Faq from '../components/locacoes/Faq.astro';
+import { modelos, comparativo, faqGeral, faqSchema, rotuloCurto } from '../data/locacoes';
 
-const wa = 'https://api.whatsapp.com/send/?phone=5534997730688&text&type=phone_number&app_absent=0&utm_source=site';
-
-// Conteúdo tirado dos modelos de contrato (SUC, Coworking Mensal, Coworking Diária,
-// Sala de Reunião/Treinamento). Lajes por m² seguem o texto que o site já tinha.
-// Sem preços até o Laércio aprovar.
-type Lista = { titulo: string; itens: string[] };
-type Modelo = {
-  id: string;
-  num: string;
-  kicker: string;
-  titulo: string;
-  curto: string;
-  lead: string;
-  listas: Lista[];
-  condicoes: string[];
-  nota?: string;
-  fotos: { name: string; label: string }[];
-  cta: string;
-  bg: 'dark' | 'bordo';
-};
-
-const modelos: Modelo[] = [
-  {
-    id: 'plug-play',
-    num: '01',
-    kicker: 'Plug & Play · pronto para operar',
-    titulo: 'Salas corporativas prontas para alugar em Uberlândia',
-    curto: 'Salas corporativas prontas',
-    lead:
-      'Sala privativa entregue pronta para uso como escritório ou sala de reuniões. A empresa entra e começa a trabalhar, sem obra e sem se preocupar com infraestrutura.',
-    listas: [
-      {
-        titulo: 'A sala é entregue com',
-        itens: [
-          'Paredes de drywall e vidro',
-          'Piso porcelanato e pintura nova',
-          'Iluminação e ar-condicionado',
-          'Entrada com controle de acesso',
-          'Mesas e cadeiras',
-        ],
-      },
-      {
-        titulo: 'Incluso no aluguel',
-        itens: [
-          'Condomínio e IPTU',
-          'Água e energia',
-          'Internet Wi‑Fi compartilhada',
-          'Limpeza das áreas comuns',
-          'Manutenção dos itens entregues',
-        ],
-      },
-    ],
-    condicoes: ['Prazo indeterminado', 'Vencimento todo dia 5', 'Reajuste anual pelo IPCA', 'Pavimentos 1 e 2'],
-    nota:
-      'Uso como escritório ou sala de reuniões, sem varejo ou atendimento frequente ao público. Não inclui vaga de garagem nem depósito.',
-    fotos: [
-      { name: 'plug-play-home', label: 'Salas privativas' },
-      { name: 'salas-privativas', label: 'Sala mobiliada' },
-      { name: 'vista-externa', label: 'Vista externa' },
-    ],
-    cta: 'Quero uma sala pronta',
-    bg: 'dark',
-  },
-  {
-    id: 'por-m2',
-    num: '02',
-    kicker: 'Por m² · sob medida',
-    titulo: 'Lajes corporativas por\u00a0m² no Polo Tecnológico',
-    curto: 'Lajes corporativas',
-    lead:
-      'Locação tradicional de lajes corporativas por m². Espaços sem acabamento, para que cada empresa personalize de acordo com sua cultura, identidade visual e necessidades.',
-    listas: [
-      {
-        titulo: 'Como funciona',
-        itens: [
-          'Lajes corporativas tradicionais',
-          'Espaços entregues sem acabamento',
-          'Personalização total, com a cultura e a identidade visual da empresa',
-          'Projeto de acordo com as necessidades de cada operação',
-        ],
-      },
-    ],
-    condicoes: ['Pavimentos 3, 4 e 5'],
-    fotos: [
-      { name: 'lobby-corporativo', label: 'Lobby corporativo' },
-      { name: 'm2-home', label: 'Planta ampla' },
-      { name: 'ambientes-integrados', label: 'Ambientes integrados' },
-    ],
-    cta: 'Quero uma laje por m²',
-    bg: 'bordo',
-  },
-  {
-    id: 'coworking',
-    num: '03',
-    kicker: 'Coworking · mensal ou diária',
-    titulo: 'Coworking em Uberlândia, no Polo Tecnológico Sul',
-    curto: 'Coworking',
-    lead:
-      'Posições de trabalho rotativas em área compartilhada, sem posição fixa. Contrate por mês ou por diária e trabalhe ao lado de empresas de tecnologia.',
-    listas: [
-      {
-        titulo: 'Cada posição tem',
-        itens: [
-          'Mesa e cadeira',
-          'Tomadas e climatização',
-          'Wi‑Fi compartilhado',
-          'Acesso às áreas de convivência',
-        ],
-      },
-      {
-        titulo: 'Duas formas de contratar',
-        itens: [
-          'Mensal: prazo indeterminado, com aviso prévio de 30 dias. Inclui condomínio, IPTU, água, energia, Wi‑Fi, recepção e limpeza das áreas comuns',
-          'Diária: das 8h às 18h, em dias úteis, com pagamento antecipado',
-        ],
-      },
-    ],
-    condicoes: ['Acesso com cadastro e biometria na recepção', 'Salas de reunião e cabines acústicas reservadas à parte'],
-    nota: 'Não inclui vaga de garagem, armário nem endereço fiscal.',
-    fotos: [
-      { name: 'estacoes-de-trabalho', label: 'Estações de trabalho' },
-      { name: 'areas-compartilhadas', label: 'Áreas compartilhadas' },
-      { name: 'sala-de-descanso', label: 'Sala de descanso' },
-    ],
-    cta: 'Quero conhecer o coworking',
-    bg: 'dark',
-  },
-  {
-    id: 'sala-de-reuniao',
-    num: '04',
-    kicker: 'Por data e horário',
-    titulo: 'Sala de reunião e treinamento para alugar em Uberlândia',
-    curto: 'Sala de reunião e treinamento',
-    lead:
-      'Para reuniões, treinamentos e workshops, ou para reunir a equipe num dia de alinhamento ou imersão. Você reserva a data e o horário de que precisa.',
-    listas: [
-      {
-        titulo: 'A sala tem',
-        itens: [
-          'Mobiliário e climatização',
-          'Wi‑Fi e TV',
-          'Quadro branco em algumas salas',
-          'Coffee break externo, com alinhamento prévio',
-        ],
-      },
-      {
-        titulo: 'Como reservar',
-        itens: [
-          'Sinal de 50% na reserva e saldo até 48h antes',
-          'Com menos de 48h, pagamento integral no ato',
-          'Cancelamento sem custo com mais de 48h de antecedência',
-        ],
-      },
-    ],
-    condicoes: ['Sala liberada 15 minutos antes', 'Tolerância de 15 minutos no fim'],
-    nota:
-      'Os participantes fazem cadastro: a lista é enviada com 24h de antecedência e a entrada é por reconhecimento facial na recepção.',
-    fotos: [
-      { name: 'salas-de-reunioes', label: 'Sala de reuniões' },
-      { name: 'experiencia', label: 'Sala de treinamento' },
-    ],
-    cta: 'Quero reservar uma sala',
-    bg: 'bordo',
-  },
-];
-
-const comparativo = [
-  { rotulo: 'Espaço', valores: ['Sala privativa', 'Laje corporativa', 'Posição rotativa em área compartilhada', 'Sala reservada por data e horário'] },
-  { rotulo: 'Entrega', valores: ['Pronta e mobiliada', 'Sem acabamento, para personalizar', 'Pronta, com mesa e cadeira', 'Mobiliada, com TV e Wi‑Fi'] },
-  { rotulo: 'Contratação', valores: ['Mensal, prazo indeterminado', 'Sob consulta', 'Mensal ou diária', 'Por reserva'] },
-  { rotulo: 'Ideal para', valores: ['Começar rápido, sem obra', 'Quem quer personalizar o espaço', 'Quem não precisa de posição fixa', 'Reuniões, treinamentos e imersões'] },
-];
-
-const criterios = [
-  '51% do faturamento em atividades (CNAEs) de tecnologia ou inovação',
-  '40% da equipe com formação em tecnologia ou inovação',
-  'Entrega de soluções tecnológicas',
-  'Laboratório de pesquisa, desenvolvimento e inovação (PD&I)',
-  'Ser startup, nos termos da Lei Complementar nº 182/2021',
-];
-
-const endereco =
-  'Rua da Carioca, 3.000 (Rua 02, nº 60), Loteamento Fechado Polo Tecnológico, Bairro Gávea, Uberlândia/MG, CEP 38.411-876';
-
-const faq = [
-  {
-    p: 'Quem pode alugar um espaço no Arya Offices?',
-    r: 'O Arya é exclusivo para empresas de base tecnológica, conforme o Edital de Concorrência Pública nº 270/2022 e o Decreto Municipal nº 19.631/2022. A empresa precisa atender a pelo menos dois critérios: 51% do faturamento em atividades de tecnologia ou inovação, 40% da equipe com formação nessas áreas, entrega de soluções tecnológicas, laboratório de PD&I ou ser startup (Lei Complementar nº 182/2021).',
-  },
-  {
-    p: 'Qual a diferença entre sala corporativa pronta, laje por m² e coworking?',
-    r: 'A sala corporativa pronta (Plug & Play) é uma sala privativa entregue mobiliada, com condomínio, IPTU, água, energia e internet inclusos. A laje por m² é entregue sem acabamento, para a empresa montar o espaço do seu jeito. No coworking, você usa posições rotativas numa área compartilhada, por mês ou por diária, sem posição fixa.',
-  },
-  {
-    p: 'O que está incluso no aluguel?',
-    r: 'Na sala corporativa pronta: condomínio, IPTU, água, energia, internet Wi‑Fi compartilhada, limpeza das áreas comuns e manutenção dos itens entregues. No coworking mensal: condomínio, IPTU, água, energia, Wi‑Fi, recepção e limpeza das áreas comuns. Vaga de garagem não está inclusa.',
-  },
-  {
-    p: 'Como funciona o aluguel da sala de reunião e treinamento?',
-    r: 'A sala é reservada por data e horário, com sinal de 50% e saldo até 48 horas antes; com menos de 48 horas, o pagamento é integral no ato. O cancelamento é livre com mais de 48 horas de antecedência. A sala é liberada 15 minutos antes, e os participantes fazem cadastro para entrar por reconhecimento facial.',
-  },
-  {
-    p: 'Posso usar o endereço do Arya como endereço fiscal?',
-    r: 'Não. O endereço do Arya não pode ser usado como endereço fiscal, salvo contratação específica.',
-  },
-  {
-    p: 'Onde fica o Arya Offices?',
-    r: `No Polo Tecnológico Sul de Uberlândia: ${endereco}.`,
-  },
-];
-
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faq.map((f) => ({
-    '@type': 'Question',
-    name: f.p,
-    acceptedAnswer: { '@type': 'Answer', text: f.r },
-  })),
-};
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <BaseLayout
   title="Salas corporativas, lajes e coworking em Uberlândia | Arya Offices"
   description="Salas corporativas prontas, lajes por m², coworking e salas de reunião no Polo Tecnológico Sul de Uberlândia. Exclusivo para empresas de base tecnológica."
   path="/locacoes"
 >
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema(faqGeral))} />
 
   <Header active="locacoes" />
 
@@ -245,57 +30,44 @@ const faqSchema = {
           <nav class="breadcrumb" aria-label="Trilha"><a href="/">Início</a> / <span>Locações</span></nav>
         </div>
         <nav class="mod-index" aria-label="Modelos de locação">
-          {modelos.map((m) => (
-            <a class="mod-index__item" href={`#${m.id}`}>
-              <span class="mod-index__num">{m.num}</span>
-              <span class="mod-index__name">{m.curto}</span>
-              <span class="mod-index__info">{m.kicker.split(' · ').pop()}</span>
+          {modelos.map((m, i) => (
+            <a class="mod-index__item" href={m.path}>
+              <span class="mod-index__num">{pad(i + 1)}</span>
+              <span class="mod-index__name">{m.nome}</span>
+              <span class="mod-index__info">{m.info}</span>
             </a>
           ))}
         </nav>
       </div>
     </section>
 
-    {modelos.map((m) => (
-      <section class={`section model section--${m.bg}`} id={m.id} aria-labelledby={`${m.id}-titulo`}>
-        <div class="container">
-          <header class="model__head" data-reveal>
-            <div>
-              <span class="kicker model__kicker">{m.kicker.split(" · ")[0]}</span>
-              <h2 class="h2 mt-2" id={`${m.id}-titulo`}>{m.titulo}</h2>
+    {modelos.map((m, i) => (
+      <section
+        class:list={['section', 'resumo', i % 2 === 0 ? 'section--dark' : 'section--bordo', { 'resumo--inv': i % 2 === 1 }]}
+        id={m.slug}
+        aria-labelledby={`${m.slug}-titulo`}
+      >
+        <div class="container resumo__grid">
+          <figure class:list={['resumo__media', 'framed', { 'framed--left': i % 2 === 1 }]} data-reveal>
+            <Picture name={m.capa.name} alt={m.capa.label} width={1600} height={1066} />
+          </figure>
+
+          <div class="resumo__body" data-reveal style="--reveal-delay:.1s">
+            <span class="sec-num">{pad(i + 1)}</span>
+            <span class="kicker resumo__kicker">{rotuloCurto(m)}</span>
+            <h2 class="h2" id={`${m.slug}-titulo`}><a href={m.path}>{m.nome}</a></h2>
+            <p class="lead resumo__lead">{m.resumo}</p>
+            <ul class="resumo__destaques" role="list">
+              {m.destaques.map((d) => (
+                <li class="incluso"><span class="incluso__mark" aria-hidden="true"></span><span>{d}</span></li>
+              ))}
+            </ul>
+            <div class="resumo__btns">
+              <a class="btn btn--outline-gold" href={m.path}>
+                Ver detalhes
+                <svg viewBox="0 0 24 12" width="22" height="11" aria-hidden="true"><line x1="0" y1="6" x2="20" y2="6" stroke="currentColor" stroke-width="1"/><polyline points="15,1 21,6 15,11" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+              </a>
             </div>
-            <p class="model__lead lead">{m.lead}</p>
-          </header>
-
-          <div class:list={['model__details', { 'model__details--one': m.listas.length === 1 }]} data-reveal>
-            {m.listas.map((l) => (
-              <div class="model__list">
-                <h3 class="model__list-title">{l.titulo}</h3>
-                <ul role="list">
-                  {l.itens.map((it) => (
-                    <li class="incluso"><span class="incluso__mark" aria-hidden="true"></span><span>{it}</span></li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          <ul class="model__terms" role="list" data-reveal>
-            {m.condicoes.map((c) => <li>{c}</li>)}
-          </ul>
-
-          <div class:list={['model__gal', { 'model__gal--two': m.fotos.length === 2 }]} data-reveal>
-            {m.fotos.map((f) => (
-              <figure class="model__shot framed">
-                <Picture name={f.name} alt={f.label} width={900} height={640} />
-                <figcaption>{f.label}</figcaption>
-              </figure>
-            ))}
-          </div>
-
-          <div class="model__foot" data-reveal>
-            {m.nota && <p class="model__note">{m.nota}</p>}
-            <a class="btn btn--outline-gold" href={`/contato?modelo=${m.id}`}>{m.cta}</a>
           </div>
         </div>
       </section>
@@ -304,7 +76,7 @@ const faqSchema = {
     <!-- Comparativo -->
     <section class="section section--light" aria-labelledby="comparativo-titulo">
       <div class="container">
-        <header class="sec-head sec-head--center" data-reveal>
+        <header class="sec-head" data-reveal>
           <span class="kicker kicker--center">Comparativo</span>
           <h2 class="h2" id="comparativo-titulo">Qual modelo combina com a sua empresa?</h2>
         </header>
@@ -312,13 +84,13 @@ const faqSchema = {
         <div class="compare" role="table" aria-label="Comparativo dos modelos de locação" data-reveal>
           <div class="compare__row compare__row--head" role="row">
             <span role="columnheader"><span class="sr-only">Característica</span></span>
-            {modelos.map((m) => <span role="columnheader"><a href={`#${m.id}`}>{m.curto}</a></span>)}
+            {modelos.map((m) => <span role="columnheader"><a href={m.path}>{m.nome}</a></span>)}
           </div>
           {comparativo.map((r) => (
             <div class="compare__row" role="row">
               <span role="rowheader">{r.rotulo}</span>
               {r.valores.map((v, i) => (
-                <span role="cell"><em class="compare__model" aria-hidden="true">{modelos[i].curto}</em>{v}</span>
+                <span role="cell"><em class="compare__model" aria-hidden="true">{modelos[i].nome}</em>{v}</span>
               ))}
             </div>
           ))}
@@ -326,66 +98,16 @@ const faqSchema = {
       </div>
     </section>
 
-    <!-- Quem pode ocupar -->
-    <section class="section section--dark ocupar" id="quem-pode-ocupar" aria-labelledby="ocupar-titulo">
-      <div class="container ocupar__grid">
-        <div class="ocupar__head" data-reveal>
-          <span class="kicker">Para quem é</span>
-          <h2 class="h2 mt-2" id="ocupar-titulo">Quem pode ocupar o Arya</h2>
-          <p class="ocupar__lead">
-            O Arya é exclusivo para empresas de base tecnológica, conforme o Edital de Concorrência
-            Pública nº 270/2022 e o Decreto Municipal nº 19.631/2022.
-          </p>
-        </div>
+    <Ocupar bg="dark" />
 
-        <div class="ocupar__body bracket bracket--tr" data-reveal style="--reveal-delay:.1s">
-          <p class="ocupar__label">A empresa precisa atender a <strong>pelo menos dois</strong> critérios</p>
-          <ol class="ocupar__list" role="list">
-            {criterios.map((c, i) => (
-              <li><span class="ocupar__idx">0{i + 1}</span><span>{c}</span></li>
-            ))}
-          </ol>
-          <ul class="ocupar__notes" role="list">
-            <li>Não se enquadram empresas que apenas revendem tecnologia ou que usam tecnologia só como ferramenta.</li>
-            <li>O endereço do Arya não pode ser usado como endereço fiscal, salvo contratação específica.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section section--bordo faq" id="perguntas" aria-labelledby="faq-titulo">
-      <div class="container faq__grid">
-        <header class="faq__head" data-reveal>
-          <span class="kicker">Dúvidas</span>
-          <h2 class="h2 mt-2" id="faq-titulo">Perguntas frequentes</h2>
-          <p class="faq__lead">Não encontrou o que procurava? Fale com a gente.</p>
-          <div class="faq__btns">
-            <a class="btn" href="/contato">Agendar uma visita</a>
-            <a class="btn btn--ghost" href={wa} target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
-          </div>
-        </header>
-
-        <div class="faq__list" data-reveal style="--reveal-delay:.1s">
-          {faq.map((f, i) => (
-            <details class="faq__item" open={i === 0}>
-              <summary>
-                <span class="faq__q">{f.p}</span>
-                <span class="faq__icon" aria-hidden="true"></span>
-              </summary>
-              <p class="faq__a">{f.r}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
+    <Faq perguntas={faqGeral} contato="/contato" bg="bordo" />
   </main>
 
   <Footer />
 </BaseLayout>
 
 <style>
-  /* Hero: título + faixa com os quatro modelos (atalho para as âncoras) */
+  /* Hero: título + faixa com os quatro modelos (leva às páginas de cada um) */
   .page-hero--loc { min-height: clamp(460px, 320px + 24vw, 620px); }
   .page-hero--loc .page-hero__veil {
     background:
@@ -406,57 +128,31 @@ const faqSchema = {
   .mod-index__info { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone); }
   .mod-index__item:hover { color: var(--gold-soft); }
 
-  /* Modelo */
-  .model__head { display: grid; grid-template-columns: 1fr 0.85fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: end; margin-bottom: clamp(2rem, 4vw, 3rem); }
-  .model__kicker { display: flex; }
-  .model__head .h2 { max-width: 18ch; text-wrap: balance; }
-  .model__lead { color: var(--stone); }
-
-  .model__details {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(2rem, 5vw, 5rem);
-    padding-block: clamp(1.75rem, 3vw, 2.5rem);
+  /* Um pouco de cada modelo: foto + texto, lados alternados */
+  .resumo__grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+  .resumo--inv .resumo__media { order: 2; }
+  .resumo__media { margin: 0 var(--frame-offset) var(--frame-offset) 0; }
+  .resumo--inv .resumo__media { margin: 0 0 var(--frame-offset) var(--frame-offset); }
+  .resumo__media :global(img) { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
+  .resumo__body { display: flex; flex-direction: column; align-items: flex-start; }
+  .resumo__body .sec-num { margin-bottom: 0.9rem; }
+  .resumo__kicker { margin-bottom: 1rem; }
+  .resumo__body .h2 { max-width: 14ch; }
+  .resumo__body .h2 a { transition: color var(--t-fast) var(--ease); }
+  .resumo__body .h2 a:hover { color: var(--gold-soft); }
+  .resumo__lead { color: var(--stone); margin-top: 1.2rem; max-width: 40ch; }
+  .resumo__destaques {
+    display: flex; flex-direction: column; gap: 0.75rem;
+    margin-top: 1.75rem; padding-top: 1.5rem; width: 100%;
     border-top: 1px solid var(--line-cream-soft);
   }
-  .model__list-title {
-    font-size: var(--fs-kicker); font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase;
-    color: var(--stone-dim); margin-bottom: 1.1rem;
-  }
-  .model__list ul { display: flex; flex-direction: column; gap: 0.85rem; }
-  .model__details--one ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem clamp(2rem, 5vw, 5rem); }
   .incluso { display: flex; align-items: baseline; gap: 0.75rem; font-size: 0.98rem; line-height: 1.5; }
   .incluso__mark { width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg) translateY(-2px); flex: none; }
-
-  .model__terms {
-    display: flex; flex-wrap: wrap; gap: 0.6rem;
-    padding-block: 1.25rem clamp(2rem, 4vw, 3rem);
-    border-top: 1px solid var(--line-cream-soft);
-  }
-  .model__terms li {
-    font-size: 0.8rem; letter-spacing: 0.06em; color: var(--cream);
-    padding: 0.5rem 0.95rem;
-    border: 1px solid var(--line-gold-soft);
-    border-radius: var(--btn-shape);
-  }
-
-  .model__gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
-  .model__gal--two { grid-template-columns: repeat(2, 1fr); }
-  .model__shot { margin-bottom: var(--frame-offset); }
-  .model__shot :global(img) { width: 100%; height: clamp(220px, 26vw, 320px); object-fit: cover; }
-  .model__shot figcaption {
-    position: relative; z-index: 1;
-    margin-top: 0.7rem; font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone);
-    display: inline-flex; align-items: center; gap: 0.6rem;
-  }
-  .model__shot figcaption::before { content: ""; width: 18px; height: 1px; background: var(--gold); flex: none; }
-
-  .model__foot { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; flex-wrap: wrap; }
-  .model__note { color: var(--stone); font-size: 0.92rem; max-width: 60ch; }
-  .model__foot .btn { margin-left: auto; }
+  .resumo__btns { margin-top: 2rem; }
 
   /* Comparativo */
-  .sec-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
-  .sec-head--center { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
-  .sec-head--center .h2 { max-width: 20ch; text-wrap: balance; }
+  .sec-head { margin-bottom: clamp(2rem, 4vw, 3rem); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
+  .sec-head .h2 { max-width: 20ch; text-wrap: balance; }
   .compare { border: 1px solid var(--line-ink); border-radius: var(--card-shape); overflow: hidden; }
   .compare__row { display: grid; grid-template-columns: 0.8fr repeat(4, 1fr); }
   .compare__row > span { padding: 1rem 1.15rem; border-bottom: 1px solid var(--line-ink-soft); border-right: 1px solid var(--line-ink-soft); font-size: 0.93rem; line-height: 1.45; }
@@ -468,43 +164,6 @@ const faqSchema = {
   .compare__row--head a:hover { color: var(--gold-soft); }
   .compare__model { display: none; }
 
-  /* Quem pode ocupar */
-  .ocupar__grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
-  .ocupar__head .h2 { max-width: 14ch; }
-  .ocupar__lead { color: var(--stone); margin-top: 1.4rem; max-width: 42ch; }
-  .ocupar__body { padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--line-cream-soft); border-radius: var(--card-shape); }
-  .ocupar__label { font-size: 1.05rem; }
-  .ocupar__label strong { color: var(--gold); }
-  .ocupar__list { margin-top: 1.25rem; border-top: 1px solid var(--line-gold-soft); }
-  .ocupar__list li { display: grid; grid-template-columns: 2.4rem 1fr; gap: 0.5rem; padding: 0.85rem 0; border-bottom: 1px solid var(--line-cream-soft); font-size: 0.96rem; line-height: 1.5; }
-  .ocupar__idx { font-size: 0.74rem; letter-spacing: 0.18em; color: var(--gold); font-weight: 500; padding-top: 0.2rem; }
-  .ocupar__notes { margin-top: 1.4rem; display: flex; flex-direction: column; gap: 0.6rem; }
-  .ocupar__notes li { font-size: 0.9rem; color: var(--stone); padding-left: 1.1rem; position: relative; }
-  .ocupar__notes li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 8px; height: 1px; background: var(--gold); }
-
-  /* FAQ */
-  .faq__grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
-  .faq__head { position: sticky; top: calc(var(--header-h) + 1.5rem); }
-  .faq__lead { color: var(--stone); margin-top: 1.2rem; }
-  .faq__btns { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
-  .faq__list { border-top: 1px solid var(--line-gold-soft); }
-  .faq__item { border-bottom: 1px solid var(--line-cream); }
-  .faq__item summary {
-    display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
-    padding: 1.3rem 0; cursor: pointer; list-style: none;
-  }
-  .faq__item summary::-webkit-details-marker { display: none; }
-  .faq__q { font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.18rem); line-height: 1.4; transition: color var(--t-fast) var(--ease); }
-  .faq__item summary:hover .faq__q, .faq__item[open] .faq__q { color: var(--gold-soft); }
-  .faq__icon { position: relative; width: 14px; height: 14px; flex: none; }
-  .faq__icon::before, .faq__icon::after {
-    content: ""; position: absolute; left: 0; top: 50%; width: 14px; height: 1px; background: var(--gold);
-    transition: transform var(--t-med) var(--ease);
-  }
-  .faq__icon::after { transform: rotate(90deg); }
-  .faq__item[open] .faq__icon::after { transform: rotate(0deg); }
-  .faq__a { color: var(--stone); padding: 0 2.5rem 1.5rem 0; max-width: 66ch; font-size: 0.98rem; }
-
   @media (max-width: 1080px) {
     .compare__row { grid-template-columns: 0.7fr repeat(4, 1fr); }
     .compare__row > span { padding: 0.85rem 0.8rem; font-size: 0.86rem; }
@@ -514,12 +173,8 @@ const faqSchema = {
     .mod-index__item:nth-child(3) { border-left: 0; padding-left: 0; }
     .mod-index__item { padding-bottom: 1rem; }
     .mod-index__item:nth-child(-n+2) { border-bottom: 1px solid var(--line-cream-soft); }
-    .model__head { grid-template-columns: 1fr; align-items: start; }
-    .model__details, .model__details--one ul { grid-template-columns: 1fr; }
-    .model__gal, .model__gal--two { grid-template-columns: 1fr; }
-    .model__foot .btn { margin-left: 0; }
-    .ocupar__grid, .faq__grid { grid-template-columns: 1fr; }
-    .faq__head { position: static; }
+    .resumo__grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .resumo--inv .resumo__media { order: 0; margin: 0 var(--frame-offset) var(--frame-offset) 0; }
 
     /* comparativo vira uma lista por característica */
     .compare__row { grid-template-columns: 1fr; }

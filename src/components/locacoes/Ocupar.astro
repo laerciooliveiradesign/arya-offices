@@ -1,0 +1,48 @@
+---
+// "Quem pode ocupar o Arya": bloco comum à visão geral e às páginas de cada modelo.
+import { criterios } from '../../data/locacoes';
+
+interface Props { bg?: 'dark' | 'bordo' }
+const { bg = 'dark' } = Astro.props;
+---
+<section class={`section section--${bg} ocupar`} id="quem-pode-ocupar" aria-labelledby="ocupar-titulo">
+  <div class="container ocupar__grid">
+    <div class="ocupar__head" data-reveal>
+      <span class="kicker">Para quem é</span>
+      <h2 class="h2 mt-2" id="ocupar-titulo">Quem pode ocupar o Arya</h2>
+      <p class="ocupar__lead">
+        O Arya é exclusivo para empresas de base tecnológica, conforme o Edital de Concorrência
+        Pública nº 270/2022 e o Decreto Municipal nº 19.631/2022.
+      </p>
+    </div>
+
+    <div class="ocupar__body bracket bracket--tr" data-reveal style="--reveal-delay:.1s">
+      <p class="ocupar__label">A empresa precisa atender a <strong>pelo menos dois</strong> critérios</p>
+      <ol class="ocupar__list" role="list">
+        {criterios.map((c, i) => (
+          <li><span class="ocupar__idx">0{i + 1}</span><span>{c}</span></li>
+        ))}
+      </ol>
+      <ul class="ocupar__notes" role="list">
+        <li>Não se enquadram empresas que apenas revendem tecnologia ou que usam tecnologia só como ferramenta.</li>
+        <li>O endereço do Arya não pode ser usado como endereço fiscal, salvo contratação específica.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ocupar__grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .ocupar__head .h2 { max-width: 14ch; }
+  .ocupar__lead { color: var(--stone); margin-top: 1.4rem; max-width: 42ch; }
+  .ocupar__body { padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--line-cream-soft); border-radius: var(--card-shape); }
+  .ocupar__label { font-size: 1.05rem; }
+  .ocupar__label strong { color: var(--gold); }
+  .ocupar__list { margin-top: 1.25rem; border-top: 1px solid var(--line-gold-soft); }
+  .ocupar__list li { display: grid; grid-template-columns: 2.4rem 1fr; gap: 0.5rem; padding: 0.85rem 0; border-bottom: 1px solid var(--line-cream-soft); font-size: 0.96rem; line-height: 1.5; }
+  .ocupar__idx { font-size: 0.74rem; letter-spacing: 0.18em; color: var(--gold); font-weight: 500; padding-top: 0.2rem; }
+  .ocupar__notes { margin-top: 1.4rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .ocupar__notes li { font-size: 0.9rem; color: var(--stone); padding-left: 1.1rem; position: relative; }
+  .ocupar__notes li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 8px; height: 1px; background: var(--gold); }
+  @media (max-width: 880px) { .ocupar__grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,4 +1,6 @@
 ---
+import { modelos as dadosModelos, rotuloCurto } from '../data/locacoes';
+
 interface Props {
   active?: 'inicio' | 'sobre' | 'locacoes' | 'empresas' | 'contato';
 }
@@ -7,13 +9,12 @@ const { active } = Astro.props;
 const wa = 'https://api.whatsapp.com/send/?phone=5534997730688&text&type=phone_number&app_absent=0&utm_source=site';
 const areaCliente = 'https://146055-52102.prod.mitralab.io/login';
 
-// Submenu de Locações: cada modelo tem a sua âncora em /locacoes
-const modelos = [
-  { label: 'Salas corporativas prontas', info: 'Plug & Play', href: '/locacoes#plug-play' },
-  { label: 'Lajes corporativas', info: 'Por m²', href: '/locacoes#por-m2' },
-  { label: 'Coworking', info: 'Mensal ou diária', href: '/locacoes#coworking' },
-  { label: 'Sala de reunião e treinamento', info: 'Por data e horário', href: '/locacoes#sala-de-reuniao' },
-];
+// Submenu de Locações: uma página para cada modelo (src/data/locacoes.ts)
+const modelos = dadosModelos.map((m) => ({
+  label: m.nome,
+  info: rotuloCurto(m),
+  href: m.path,
+}));
 
 const links: { id: string; label: string; href: string; sub?: typeof modelos }[] = [
   { id: 'inicio',   label: 'Início',    href: '/' },

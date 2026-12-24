@@ -1,0 +1,66 @@
+---
+// Perguntas frequentes com chamada para contato. Os dados estruturados (FAQPage)
+// ficam na página, via faqSchema() de src/data/locacoes.ts.
+import type { Pergunta } from '../../data/locacoes';
+
+interface Props {
+  perguntas: Pergunta[];
+  contato: string;
+  bg?: 'bordo' | 'dark';
+}
+const { perguntas, contato, bg = 'bordo' } = Astro.props;
+const wa = 'https://api.whatsapp.com/send/?phone=5534997730688&text&type=phone_number&app_absent=0&utm_source=site';
+---
+<section class={`section section--${bg} faq`} id="perguntas" aria-labelledby="faq-titulo">
+  <div class="container faq__grid">
+    <header class="faq__head" data-reveal>
+      <span class="kicker">Dúvidas</span>
+      <h2 class="h2 mt-2" id="faq-titulo">Perguntas frequentes</h2>
+      <p class="faq__lead">Não encontrou o que procurava? Fale com a gente.</p>
+      <div class="faq__btns">
+        <a class="btn" href={contato}>Agendar uma visita</a>
+        <a class="btn btn--ghost" href={wa} target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+      </div>
+    </header>
+
+    <div class="faq__list" data-reveal style="--reveal-delay:.1s">
+      {perguntas.map((f, i) => (
+        <details class="faq__item" open={i === 0}>
+          <summary>
+            <span class="faq__q">{f.p}</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <p class="faq__a">{f.r}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .faq__head { position: sticky; top: calc(var(--header-h) + 1.5rem); }
+  .faq__lead { color: var(--stone); margin-top: 1.2rem; }
+  .faq__btns { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  .faq__list { border-top: 1px solid var(--line-gold-soft); }
+  .faq__item { border-bottom: 1px solid var(--line-cream); }
+  .faq__item summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+    padding: 1.3rem 0; cursor: pointer; list-style: none;
+  }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__q { font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.18rem); line-height: 1.4; transition: color var(--t-fast) var(--ease); }
+  .faq__item summary:hover .faq__q, .faq__item[open] .faq__q { color: var(--gold-soft); }
+  .faq__icon { position: relative; width: 14px; height: 14px; flex: none; }
+  .faq__icon::before, .faq__icon::after {
+    content: ""; position: absolute; left: 0; top: 50%; width: 14px; height: 1px; background: var(--gold);
+    transition: transform var(--t-med) var(--ease);
+  }
+  .faq__icon::after { transform: rotate(90deg); }
+  .faq__item[open] .faq__icon::after { transform: rotate(0deg); }
+  .faq__a { color: var(--stone); padding: 0 2.5rem 1.5rem 0; max-width: 66ch; font-size: 0.98rem; }
+  @media (max-width: 880px) {
+    .faq__grid { grid-template-columns: 1fr; }
+    .faq__head { position: static; }
+  }
+</style>

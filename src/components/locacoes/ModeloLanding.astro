@@ -1,0 +1,210 @@
+---
+// Landing page de um modelo de locação (/locacoes/<pagina>), destino dos anúncios do Google Ads.
+// Topo com a chamada para visita, o detalhamento do contrato, fotos, quem pode ocupar,
+// perguntas do modelo e atalhos para os outros modelos.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import Picture from '../Picture.astro';
+import Ocupar from './Ocupar.astro';
+import Faq from './Faq.astro';
+import { modelos, faqSchema, rotuloCurto, type Modelo } from '../../data/locacoes';
+
+interface Props { modelo: Modelo }
+const { modelo: m } = Astro.props;
+
+const wa = 'https://api.whatsapp.com/send/?phone=5534997730688&text&type=phone_number&app_absent=0&utm_source=site';
+const contato = `/contato?modelo=${m.slug}`;
+const outros = modelos.filter((o) => o.slug !== m.slug);
+---
+<BaseLayout title={m.seoTitle} description={m.seoDesc} path={m.path}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema(m.faq))} />
+
+  <Header active="locacoes" />
+
+  <main id="main">
+    <section class="page-hero page-hero--lp">
+      <div class="page-hero__media"><Picture name={m.heroFoto.name} alt={m.heroFoto.label} eager /></div>
+      <div class="page-hero__veil"></div>
+      <div class="container page-hero__inner">
+        <span class="kicker">{rotuloCurto(m)}</span>
+        <h1 class="h1 lp__title">{m.h1}</h1>
+        <p class="page-hero__sub">{m.lead}</p>
+        <div class="lp__cta">
+          <a class="btn" href={contato}>
+            Agendar uma visita
+            <svg viewBox="0 0 24 12" width="22" height="11" aria-hidden="true"><line x1="0" y1="6" x2="20" y2="6" stroke="currentColor" stroke-width="1"/><polyline points="15,1 21,6 15,11" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+          </a>
+          <a class="btn btn--ghost" href={wa} target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+        </div>
+        <nav class="breadcrumb" aria-label="Trilha">
+          <a href="/">Início</a> / <a href="/locacoes">Locações</a> / <span>{m.nome}</span>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Detalhamento -->
+    <section class="section section--dark lp-det" aria-labelledby="det-titulo">
+      <div class="container">
+        <header class="lp-det__head" data-reveal>
+          <span class="kicker">{m.nome}</span>
+          <h2 class="h2 mt-2" id="det-titulo">{m.detalheTitulo}</h2>
+        </header>
+
+        <div class:list={['lp-det__lists', { 'lp-det__lists--one': m.listas.length === 1 }]} data-reveal>
+          {m.listas.map((l) => (
+            <div class="lp-det__list">
+              <h3 class="lp-det__list-title">{l.titulo}</h3>
+              <ul role="list">
+                {l.itens.map((it) => (
+                  <li class="incluso"><span class="incluso__mark" aria-hidden="true"></span><span>{it}</span></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div class="lp-det__terms" data-reveal>
+          <ul role="list">
+            {m.condicoes.map((c) => <li>{c}</li>)}
+          </ul>
+          {m.nota && <p class="lp-det__note">{m.nota}</p>}
+        </div>
+
+        <div class:list={['lp-gal', { 'lp-gal--two': m.fotos.length === 2 }]} data-reveal>
+          {m.fotos.map((f) => (
+            <figure class="lp-gal__shot framed">
+              <Picture name={f.name} alt={f.label} width={900} height={640} />
+              <figcaption>{f.label}</figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <div class="lp-det__foot" data-reveal>
+          <a class="btn btn--outline-gold" href={contato}>{m.cta}</a>
+        </div>
+      </div>
+    </section>
+
+    <Ocupar bg="bordo" />
+
+    <Faq perguntas={m.faq} contato={contato} bg="dark" />
+
+    <!-- Outros modelos -->
+    <section class="section section--light lp-outros" aria-labelledby="outros-titulo">
+      <div class="container">
+        <header class="lp-outros__head" data-reveal>
+          <span class="kicker">Outros modelos</span>
+          <h2 class="h3 mt-2" id="outros-titulo">Conheça as outras formas de estar no Arya</h2>
+        </header>
+        <ul class="lp-outros__list" role="list" data-reveal>
+          {outros.map((o) => (
+            <li>
+              <a class="lp-outros__item" href={o.path}>
+                <span class="lp-outros__info">{o.info}</span>
+                <span class="lp-outros__name">{o.nome}</span>
+                <span class="lp-outros__text">{o.resumo}</span>
+                <span class="lp-outros__more">
+                  Ver detalhes
+                  <svg viewBox="0 0 24 12" width="18" height="9" aria-hidden="true"><line x1="0" y1="6" x2="20" y2="6" stroke="currentColor" stroke-width="1"/><polyline points="15,1 21,6 15,11" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  /* Topo */
+  .page-hero--lp { min-height: clamp(520px, 380px + 22vw, 680px); }
+  .page-hero--lp .page-hero__veil {
+    background:
+      linear-gradient(180deg, rgba(14,6,6,0.6) 0%, rgba(14,6,6,0.4) 40%, rgba(14,6,6,0.9) 100%),
+      linear-gradient(90deg, rgba(14,6,6,0.5) 0%, transparent 70%);
+  }
+  .lp__title { max-width: 20ch; text-wrap: balance; margin-top: 0.4rem; }
+  .page-hero--lp .page-hero__sub { max-width: 54ch; }
+  .lp__cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.8rem; }
+
+  /* Detalhamento */
+  .lp-det__head { margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .lp-det__head .h2 { max-width: 26ch; text-wrap: balance; }
+  .lp-det__lists {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(1.75rem, 3vw, 2.5rem);
+    border-top: 1px solid var(--line-cream-soft);
+  }
+  .lp-det__list-title {
+    font-size: var(--fs-kicker); font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--stone-dim); margin-bottom: 1.1rem;
+  }
+  .lp-det__list ul { display: flex; flex-direction: column; gap: 0.85rem; }
+  .lp-det__lists--one ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem clamp(2rem, 5vw, 5rem); }
+  .incluso { display: flex; align-items: baseline; gap: 0.75rem; font-size: 1rem; line-height: 1.5; }
+  .incluso__mark { width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg) translateY(-2px); flex: none; }
+
+  .lp-det__terms {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem 3rem;
+    padding-block: 1.25rem clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--line-cream-soft);
+  }
+  .lp-det__terms ul { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .lp-det__terms li {
+    font-size: 0.8rem; letter-spacing: 0.06em;
+    padding: 0.5rem 0.95rem;
+    border: 1px solid var(--line-gold-soft);
+    border-radius: var(--btn-shape);
+  }
+  .lp-det__note { color: var(--stone); font-size: 0.92rem; max-width: 52ch; }
+
+  .lp-gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .lp-gal--two { grid-template-columns: repeat(2, 1fr); }
+  .lp-gal__shot { margin-bottom: var(--frame-offset); }
+  .lp-gal__shot :global(img) { width: 100%; height: clamp(220px, 26vw, 340px); object-fit: cover; }
+  .lp-gal__shot figcaption {
+    position: relative; z-index: 1;
+    margin-top: 0.7rem; font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone);
+    display: inline-flex; align-items: center; gap: 0.6rem;
+  }
+  .lp-gal__shot figcaption::before { content: ""; width: 18px; height: 1px; background: var(--gold); flex: none; }
+  .lp-det__foot { display: flex; justify-content: flex-end; }
+
+  /* Outros modelos */
+  .lp-outros__head { margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
+  .lp-outros__head .kicker { color: var(--stone-deep); }
+  .lp-outros__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .lp-outros__item {
+    height: 100%;
+    display: flex; flex-direction: column; gap: 0.6rem;
+    padding: 1.6rem 1.6rem 1.4rem;
+    border: 1px solid var(--line-ink);
+    border-radius: var(--card-shape);
+    transition: border-color var(--t-med) var(--ease), background var(--t-med) var(--ease);
+  }
+  .lp-outros__item:hover { border-color: var(--bordo); background: rgba(80, 21, 15, 0.03); }
+  .lp-outros__info { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-deep); font-weight: 500; }
+  .lp-outros__name { font-size: 1.25rem; font-weight: 400; color: var(--ink); line-height: 1.25; }
+  .lp-outros__text { font-size: 0.93rem; color: var(--stone-deep); line-height: 1.55; }
+  .lp-outros__more {
+    margin-top: auto; padding-top: 0.6rem;
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; color: var(--bordo);
+  }
+  .lp-outros__more svg { transition: transform var(--t-med) var(--ease); }
+  .lp-outros__item:hover .lp-outros__more svg { transform: translateX(3px); }
+
+  @media (max-width: 880px) {
+    .lp-det__lists, .lp-det__lists--one ul { grid-template-columns: 1fr; }
+    .lp-gal, .lp-gal--two { grid-template-columns: 1fr; }
+    .lp-det__foot { justify-content: flex-start; }
+    .lp-outros__list { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .lp__cta .btn { width: 100%; }
+  }
+</style>

@@ -70,7 +70,7 @@ const mapsEmbed = 'https://www.google.com/maps?q=Polo+Tecnol%C3%B3gico+Sul,+Bair
                 <option value="Não sei ainda">Ainda não sei, quero orientação</option>
               </select>
             </div>
-            <!-- de onde o lead veio (ex.: /locacoes#coworking), preenchido pelo script -->
+            <!-- de onde o lead veio (ex.: /locacoes/coworking), preenchido pelo script -->
             <input type="hidden" name="pagina_origem" value="/contato" data-origem />
             <div class="field">
               <textarea id="mensagem" name="mensagem" rows="4" placeholder=" "></textarea>
@@ -200,7 +200,7 @@ const mapsEmbed = 'https://www.google.com/maps?q=Polo+Tecnol%C3%B3gico+Sul,+Bair
   const statusEl = document.querySelector('[data-status]') as HTMLElement | null;
   const submitBtn = document.querySelector('[data-submit]') as HTMLButtonElement | null;
 
-  // Botões "Quero..." de /locacoes chegam com ?modelo=<âncora>: já deixa o modelo escolhido
+  // Botões das páginas de locação chegam com ?modelo=<modelo>: já deixa o modelo escolhido
   // e guarda a página/âncora de origem do lead.
   const params = new URLSearchParams(window.location.search);
   const slug = params.get('modelo');
@@ -208,9 +208,12 @@ const mapsEmbed = 'https://www.google.com/maps?q=Polo+Tecnol%C3%B3gico+Sul,+Bair
   if (slug && form) {
     const opt = form.querySelector(`option[data-slug="${CSS.escape(slug)}"]`) as HTMLOptionElement | null;
     if (opt) opt.selected = true;
-    if (origemEl) origemEl.value = `/locacoes#${slug}`;
-  } else if (origemEl && document.referrer.startsWith(window.location.origin)) {
+  }
+  if (origemEl && document.referrer.startsWith(window.location.origin)) {
+    // ex.: /locacoes/coworking (landing page de onde a pessoa veio)
     origemEl.value = new URL(document.referrer).pathname;
+  } else if (origemEl && slug) {
+    origemEl.value = `/contato?modelo=${slug}`;
   }
 
   // Cópia do lead para o sistema da Casa Turquesa, via função do próprio site (api/lead.js).

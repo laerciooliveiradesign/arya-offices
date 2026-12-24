@@ -16,6 +16,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://aryaoffices.com.br/locacoes/salas-corporativas</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aryaoffices.com.br/locacoes/lajes-corporativas</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aryaoffices.com.br/locacoes/coworking</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aryaoffices.com.br/locacoes/sala-de-reuniao</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://aryaoffices.com.br/empresas</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
