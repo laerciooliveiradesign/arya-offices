@@ -77,17 +77,22 @@ const year = new Date().getFullYear();
     telephone: '+5534997730688',
     image: `${site}/assets/og-image.jpg`,
     logo: `${site}/assets/logo.svg`,
+    email: 'contato@aryaoffices.com.br',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Polo Tecnológico Sul',
+      streetAddress: 'Rua da Carioca, 3.000 (Rua 02, nº 60), Loteamento Fechado Polo Tecnológico, Bairro Gávea',
       addressLocality: 'Uberlândia',
       addressRegion: 'MG',
+      postalCode: '38411-876',
       addressCountry: 'BR',
     },
     sameAs: ['https://www.instagram.com/aryaoffices/'],
   })} />
 
-  <!-- GA4 e Meta Pixel: carregam só depois do aceite (components/Tracking.astro, no fim do body) -->
+  <!-- Dados estruturados extras da página (ex.: FAQPage em /locacoes) -->
+  <slot name="head" />
+
+  <!-- GA4 com modo de consentimento do Google; Meta Pixel só depois do aceite (components/Tracking.astro) -->
 </head>
 <body data-year={year}>
   <div class="grain" aria-hidden="true"></div>

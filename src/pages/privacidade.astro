@@ -6,9 +6,9 @@ import Footer from '../components/Footer.astro';
 // Política de privacidade (LGPD). Link exigido pelos formulários de anúncio da Meta.
 // Descreve só o que o site e os anúncios realmente coletam hoje: formulário de contato
 // (Formspree), formulários de anúncio no Facebook/Instagram, WhatsApp e, com consentimento,
-// Google Analytics + Meta Pixel (components/Tracking.astro).
+// Google Analytics/Ads (modo de consentimento) + Meta Pixel (components/Tracking.astro).
 const EMAIL = 'contato@aryaoffices.com.br';
-const atualizado = '20 de outubro de 2026';
+const atualizado = '24 de dezembro de 2026';
 ---
 <BaseLayout
   title="Política de privacidade · Arya Offices"
@@ -112,16 +112,22 @@ const atualizado = '20 de outubro de 2026';
 
           <h2>7. Cookies e medição de visitas</h2>
           <p>
-            Com a sua permissão (o aviso que aparece na primeira visita), o site usa o
-            <strong>Google Analytics</strong>, para entender quantas pessoas visitam e quais páginas
-            acessam, e o <strong>Meta Pixel</strong>, para medir os resultados dos nossos anúncios no
-            Facebook e no Instagram (por exemplo, quando alguém envia o formulário de contato ou clica
-            no WhatsApp). Essas ferramentas usam cookies e identificadores do seu navegador, tratados
-            pelo Google e pela Meta conforme as políticas de privacidade deles.
+            O site usa o <strong>Google Analytics</strong> e o <strong>Google Ads</strong>, para entender
+            quantas pessoas visitam, quais páginas acessam e quais anúncios trazem contatos, e o
+            <strong>Meta Pixel</strong>, para medir os resultados dos nossos anúncios no Facebook e no
+            Instagram (por exemplo, quando alguém envia o formulário de contato ou clica no WhatsApp).
           </p>
           <p>
-            Se você clicar em "Recusar", nenhuma dessas ferramentas é carregada. Para mudar a escolha,
-            limpe os dados de navegação deste site no seu navegador e o aviso aparece de novo. A página
+            Na primeira visita, um aviso pede a sua permissão. Enquanto você não aceita, ou se clicar em
+            "Recusar", as ferramentas do Google funcionam no modo de consentimento negado: não gravam
+            cookies no seu navegador e enviam ao Google apenas sinais anônimos de visita, sem identificar
+            você. O Meta Pixel só é carregado depois do "Aceitar". Com a permissão, essas ferramentas usam
+            cookies e identificadores do seu navegador, tratados pelo Google e pela Meta conforme as
+            políticas de privacidade deles.
+          </p>
+          <p>
+            Para mudar a escolha, limpe os dados de navegação deste site no seu navegador e o aviso aparece
+            de novo. A página
             de contato também mostra um mapa do Google Maps, que pode usar cookies próprios do Google.
           </p>
 

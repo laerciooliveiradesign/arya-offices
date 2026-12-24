@@ -7,10 +7,18 @@ const { active } = Astro.props;
 const wa = 'https://api.whatsapp.com/send/?phone=5534997730688&text&type=phone_number&app_absent=0&utm_source=site';
 const areaCliente = 'https://146055-52102.prod.mitralab.io/login';
 
-const links = [
+// Submenu de Locações: cada modelo tem a sua âncora em /locacoes
+const modelos = [
+  { label: 'Salas corporativas prontas', info: 'Plug & Play', href: '/locacoes#plug-play' },
+  { label: 'Lajes corporativas', info: 'Por m²', href: '/locacoes#por-m2' },
+  { label: 'Coworking', info: 'Mensal ou diária', href: '/locacoes#coworking' },
+  { label: 'Sala de reunião e treinamento', info: 'Por data e horário', href: '/locacoes#sala-de-reuniao' },
+];
+
+const links: { id: string; label: string; href: string; sub?: typeof modelos }[] = [
   { id: 'inicio',   label: 'Início',    href: '/' },
   { id: 'sobre',    label: 'Sobre',     href: '/sobre' },
-  { id: 'locacoes', label: 'Locações',  href: '/locacoes' },
+  { id: 'locacoes', label: 'Locações',  href: '/locacoes', sub: modelos },
   { id: 'empresas', label: 'Empresas',  href: '/empresas' },
   { id: 'contato',  label: 'Contato',   href: '/contato' },
 ];
@@ -22,7 +30,35 @@ const links = [
     </a>
 
     <nav class="hdr__nav" aria-label="Navegação principal">
-      {links.map((l) => (
+      {links.map((l) => l.sub ? (
+        <div class="hdr__item" data-dropdown>
+          <a
+            href={l.href}
+            class:list={['hdr__link', 'hdr__link--parent', { 'is-active': active === l.id }]}
+            aria-current={active === l.id ? 'page' : undefined}
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            {l.label}
+            <svg class="hdr__chev" viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          </a>
+          <div class="hdr__drop">
+            <ul class="hdr__drop-list" role="list">
+              {l.sub.map((m, j) => (
+                <li>
+                  <a class="hdr__drop-link" href={m.href}>
+                    <span class="hdr__drop-num">0{j + 1}</span>
+                    <span class="hdr__drop-text">
+                      <span class="hdr__drop-label">{m.label}</span>
+                      <span class="hdr__drop-info">{m.info}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ) : (
         <a
           href={l.href}
           class:list={['hdr__link', { 'is-active': active === l.id }]}
@@ -48,10 +84,19 @@ const links = [
 <div class="mnav" id="mobile-menu" data-mobile-menu hidden>
   <nav class="mnav__list" aria-label="Navegação móvel">
     {links.map((l, i) => (
-      <a href={l.href} class:list={['mnav__link', { 'is-active': active === l.id }]} style={`--i:${i}`}>
-        <span class="mnav__num">0{i + 1}</span>
-        {l.label}
-      </a>
+      <div class="mnav__group" style={`--i:${i}`}>
+        <a href={l.href} class:list={['mnav__link', { 'is-active': active === l.id }]}>
+          <span class="mnav__num">0{i + 1}</span>
+          {l.label}
+        </a>
+        {l.sub && (
+          <ul class="mnav__sub" role="list">
+            {l.sub.map((m) => (
+              <li><a class="mnav__sublink" href={m.href}>{m.label}</a></li>
+            ))}
+          </ul>
+        )}
+      </div>
     ))}
   </nav>
   <div class="mnav__cta">
@@ -129,6 +174,45 @@ const links = [
   .hdr__link.is-active::after { transform: scaleX(1); }
   .hdr__link.is-active { color: var(--gold); }
 
+  /* Cascata (submenu) de Locações */
+  .hdr__item { position: relative; }
+  .hdr__link--parent { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .hdr__chev { transition: transform var(--t-med) var(--ease); opacity: 0.8; }
+  .hdr__drop {
+    position: absolute; top: 100%; left: 50%;
+    padding-top: 1.1rem; /* ponte invisível entre o link e o painel, para o hover não cair */
+    transform: translate(-50%, 8px);
+    opacity: 0; visibility: hidden;
+    transition: opacity var(--t-fast) var(--ease), transform var(--t-med) var(--ease), visibility var(--t-fast);
+  }
+  .hdr__item:hover .hdr__drop,
+  .hdr__item:focus-within .hdr__drop,
+  .hdr__item.is-open .hdr__drop { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .hdr__item:hover .hdr__chev,
+  .hdr__item:focus-within .hdr__chev,
+  .hdr__item.is-open .hdr__chev { transform: rotate(180deg); }
+  .hdr__drop-list {
+    width: 330px;
+    padding: 0.5rem;
+    background: var(--ink);
+    border: 1px solid var(--line-gold-soft);
+    border-radius: var(--card-shape);
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.4);
+  }
+  .hdr__drop-link {
+    display: flex; align-items: baseline; gap: 0.9rem;
+    padding: 0.8rem 0.9rem;
+    border-radius: var(--r-sm);
+    transition: background var(--t-fast) var(--ease);
+  }
+  .hdr__drop-list li + li .hdr__drop-link { border-top: 1px solid var(--line-cream-soft); border-radius: 0; }
+  .hdr__drop-num { font-size: 0.68rem; letter-spacing: 0.2em; color: var(--gold); font-weight: 500; }
+  .hdr__drop-text { display: flex; flex-direction: column; gap: 0.15rem; }
+  .hdr__drop-label { font-size: 0.95rem; color: var(--cream); line-height: 1.3; transition: color var(--t-fast) var(--ease); }
+  .hdr__drop-info { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone-dim); }
+  .hdr__drop-link:hover { background: rgba(242, 235, 220, 0.04); }
+  .hdr__drop-link:hover .hdr__drop-label { color: var(--gold-soft); }
+
   .hdr__cta {
     flex: none;
     display: inline-flex;
@@ -174,9 +258,10 @@ const links = [
     background: var(--bordo-deep);
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start; /* centralizado pelas margens automáticas abaixo; se não couber, rola */
     gap: 2.5rem;
     padding: var(--header-h) clamp(1.5rem, 8vw, 4rem) 3rem;
+    overflow-y: auto;
     opacity: 0;
     visibility: hidden;
     transition: opacity var(--t-med) var(--ease), visibility var(--t-med);
@@ -189,7 +274,7 @@ const links = [
   body.menu-open .mnav { opacity: 1; visibility: visible; }
   .mnav[hidden] { display: flex; }
 
-  .mnav__list { display: flex; flex-direction: column; gap: 0.4rem; position: relative; }
+  .mnav__list { display: flex; flex-direction: column; gap: 0.4rem; position: relative; margin-top: auto; }
   .mnav__link {
     display: flex;
     align-items: baseline;
@@ -198,14 +283,25 @@ const links = [
     font-weight: 400;
     letter-spacing: -0.01em;
     color: var(--cream);
-    padding-block: 0.9rem;
+    padding-block: 0.8rem;
+    transition: color var(--t-fast) var(--ease);
+  }
+  .mnav__group {
     border-bottom: 1px solid var(--line-cream-soft);
     opacity: 0;
     transform: translateY(14px);
-    transition: opacity 0.5s var(--ease), transform 0.5s var(--ease), color var(--t-fast) var(--ease);
+    transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
     transition-delay: calc(var(--i) * 0.06s + 0.1s);
   }
-  body.menu-open .mnav__link { opacity: 1; transform: none; }
+  body.menu-open .mnav__group { opacity: 1; transform: none; }
+  .mnav__sub { display: flex; flex-direction: column; gap: 0.15rem; padding: 0 0 0.9rem 1.85rem; margin-top: -0.35rem; }
+  .mnav__sublink {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.98rem; color: var(--stone); padding-block: 0.3rem;
+    transition: color var(--t-fast) var(--ease);
+  }
+  .mnav__sublink::before { content: ""; width: 12px; height: 1px; background: var(--gold); flex: none; }
+  .mnav__sublink:hover { color: var(--gold); }
   .mnav__link:hover, .mnav__link.is-active { color: var(--gold); }
   .mnav__num { font-size: 0.7rem; letter-spacing: 0.2em; color: var(--gold); font-weight: 500; }
 
@@ -216,6 +312,7 @@ const links = [
     display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
     font-size: var(--fs-small); letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone-dim);
     border-top: 1px solid var(--line-cream-soft); padding-top: 1.5rem;
+    margin-bottom: auto;
   }
   .mnav__foot a:hover { color: var(--gold); }
   .mnav__social { display: flex; gap: 1.25rem; }
@@ -239,6 +336,27 @@ const links = [
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Cascata de Locações: no toque (sem hover), o 1º toque abre o submenu e o 2º segue o link
+  document.querySelectorAll<HTMLElement>('[data-dropdown]').forEach((item) => {
+    const parent = item.querySelector<HTMLAnchorElement>('.hdr__link--parent');
+    const set = (open: boolean) => {
+      item.classList.toggle('is-open', open);
+      parent?.setAttribute('aria-expanded', String(open));
+    };
+    item.addEventListener('mouseenter', () => set(true));
+    item.addEventListener('mouseleave', () => set(false));
+    item.addEventListener('focusout', (e) => {
+      if (!item.contains((e as FocusEvent).relatedTarget as Node)) set(false);
+    });
+    parent?.addEventListener('click', (e) => {
+      if (window.matchMedia('(hover: none)').matches && !item.classList.contains('is-open')) {
+        e.preventDefault();
+        set(true);
+      }
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  });
 
   // Menu mobile
   const burger = document.querySelector('[data-burger]');

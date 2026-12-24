@@ -63,11 +63,15 @@ const mapsEmbed = 'https://www.google.com/maps?q=Polo+Tecnol%C3%B3gico+Sul,+Bair
             <div class="field field--select">
               <select id="modelo" name="modelo" required>
                 <option value="" disabled selected>Modelo de interesse</option>
-                <option value="Plug & Play">Plug &amp; Play (pronto para operar)</option>
-                <option value="Por m²">Por m² (personalizável)</option>
+                <option value="Plug & Play" data-slug="plug-play">Sala corporativa pronta (Plug &amp; Play)</option>
+                <option value="Por m²" data-slug="por-m2">Laje corporativa por m²</option>
+                <option value="Coworking" data-slug="coworking">Coworking (mensal ou diária)</option>
+                <option value="Sala de reunião" data-slug="sala-de-reuniao">Sala de reunião e treinamento</option>
                 <option value="Não sei ainda">Ainda não sei, quero orientação</option>
               </select>
             </div>
+            <!-- de onde o lead veio (ex.: /locacoes#coworking), preenchido pelo script -->
+            <input type="hidden" name="pagina_origem" value="/contato" data-origem />
             <div class="field">
               <textarea id="mensagem" name="mensagem" rows="4" placeholder=" "></textarea>
               <label for="mensagem">Mensagem <span class="opt">(opcional)</span></label>
@@ -196,6 +200,32 @@ const mapsEmbed = 'https://www.google.com/maps?q=Polo+Tecnol%C3%B3gico+Sul,+Bair
   const statusEl = document.querySelector('[data-status]') as HTMLElement | null;
   const submitBtn = document.querySelector('[data-submit]') as HTMLButtonElement | null;
 
+  // Botões "Quero..." de /locacoes chegam com ?modelo=<âncora>: já deixa o modelo escolhido
+  // e guarda a página/âncora de origem do lead.
+  const params = new URLSearchParams(window.location.search);
+  const slug = params.get('modelo');
+  const origemEl = form?.querySelector('[data-origem]') as HTMLInputElement | null;
+  if (slug && form) {
+    const opt = form.querySelector(`option[data-slug="${CSS.escape(slug)}"]`) as HTMLOptionElement | null;
+    if (opt) opt.selected = true;
+    if (origemEl) origemEl.value = `/locacoes#${slug}`;
+  } else if (origemEl && document.referrer.startsWith(window.location.origin)) {
+    origemEl.value = new URL(document.referrer).pathname;
+  }
+
+  // Cópia do lead para o sistema da Casa Turquesa, via função do próprio site (api/lead.js).
+  // Não bloqueia o envio por e-mail: se falhar, o Formspree segue normalmente.
+  const enviaParaCRM = (fd: FormData) => {
+    const dados: Record<string, string> = {};
+    fd.forEach((v, k) => { dados[k] = v.toString(); });
+    fetch('/api/lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dados),
+      keepalive: true,
+    }).catch(() => {});
+  };
+
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!statusEl || !submitBtn) return;
@@ -228,6 +258,13 @@ const mapsEmbed = 'https://www.google.com/maps?q=Polo+Tecnol%C3%B3gico+Sul,+Bair
       return;
     }
 
+    const obrig = new FormData(form);
+    if (!(obrig.get('nome') || '').toString().trim() || !(obrig.get('email') || '').toString().trim()) {
+      statusEl.className = 'cform__status err';
+      statusEl.textContent = 'Preencha ao menos nome e e-mail.';
+      return;
+    }
+
     submitBtn.disabled = true;
     const original = submitBtn.querySelector('span')!.textContent;
     submitBtn.querySelector('span')!.textContent = 'Enviando…';
@@ -235,9 +272,11 @@ const mapsEmbed = 'https://www.google.com/maps?q=Polo+Tecnol%C3%B3gico+Sul,+Bair
     statusEl.textContent = '';
 
     try {
+      const fd = new FormData(form);
+      enviaParaCRM(fd);
       const res = await fetch(form.action, {
         method: 'POST',
-        body: new FormData(form),
+        body: fd,
         headers: { Accept: 'application/json' },
       });
       if (res.ok) {
