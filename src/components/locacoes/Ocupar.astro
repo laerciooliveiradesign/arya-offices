@@ -9,7 +9,7 @@ const { bg = 'dark' } = Astro.props;
   <div class="container ocupar__grid">
     <div class="ocupar__head" data-reveal>
       <span class="kicker">Para quem é</span>
-      <h2 class="h2 mt-2" id="ocupar-titulo">Quem pode ocupar o Arya</h2>
+      <h2 class="h2 h2--col mt-2" id="ocupar-titulo">Quem pode ocupar o Arya</h2>
       <p class="ocupar__lead">
         O Arya é exclusivo para empresas de base tecnológica, conforme o Edital de Concorrência
         Pública nº 270/2022 e o Decreto Municipal nº 19.631/2022.
@@ -33,7 +33,6 @@ const { bg = 'dark' } = Astro.props;
 
 <style>
   .ocupar__grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
-  .ocupar__head .h2 { max-width: 14ch; }
   .ocupar__lead { color: var(--stone); margin-top: 1.4rem; max-width: 42ch; }
   .ocupar__body { padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--line-cream-soft); border-radius: var(--card-shape); }
   .ocupar__label { font-size: 1.05rem; }
@@ -44,5 +43,5 @@ const { bg = 'dark' } = Astro.props;
   .ocupar__notes { margin-top: 1.4rem; display: flex; flex-direction: column; gap: 0.6rem; }
   .ocupar__notes li { font-size: 0.9rem; color: var(--stone); padding-left: 1.1rem; position: relative; }
   .ocupar__notes li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 8px; height: 1px; background: var(--gold); }
-  @media (max-width: 880px) { .ocupar__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 1080px) { .ocupar__grid { grid-template-columns: 1fr; } }
 </style>

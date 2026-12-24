@@ -27,7 +27,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="container page-hero__inner hero-loc">
         <div>
           <span class="kicker">Locações</span>
-          <h1 class="h1 hero-loc__title">Salas corporativas, lajes e coworking no Polo Tecnológico Sul de Uberlândia</h1>
+          <h1 class="h1 hero-loc__title">Salas corporativas, lajes e coworking em Uberlândia</h1>
           <nav class="breadcrumb" aria-label="Trilha"><a href="/">Início</a> / <span>Locações</span></nav>
         </div>
         <nav class="mod-index" aria-label="Modelos de locação">
@@ -56,7 +56,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <div class="resumo__body" data-reveal style="--reveal-delay:.1s">
             <span class="sec-num">{pad(i + 1)}</span>
             <span class="kicker resumo__kicker">{rotuloCurto(m)}</span>
-            <h2 class="h2" id={`${m.slug}-titulo`}><a href={m.path}>{m.nome}</a></h2>
+            <h2 class="h2 h2--col" id={`${m.slug}-titulo`}><a href={m.path}>{m.nome}</a></h2>
             <p class="lead resumo__lead">{m.resumo}</p>
             <ul class="resumo__destaques" role="list">
               {m.destaques.map((d) => (
@@ -111,7 +111,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   /* Hero: título + faixa com os quatro modelos (leva às páginas de cada um) */
   .page-hero--loc { min-height: clamp(460px, 320px + 24vw, 620px); }
   .hero-loc { display: flex; flex-direction: column; gap: clamp(2rem, 4vw, 3rem); }
-  .hero-loc__title { max-width: 22ch; text-wrap: balance; margin-top: 0.4rem; }
+  .hero-loc__title { font-size: clamp(2.2rem, 1.4rem + 2.6vw, 3.6rem); margin-top: 0.4rem; }
   .mod-index { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-cream); }
   .mod-index__item {
     display: flex; flex-direction: column; gap: 0.35rem;
@@ -133,7 +133,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .resumo__body { display: flex; flex-direction: column; align-items: flex-start; }
   .resumo__body .sec-num { margin-bottom: 0.9rem; }
   .resumo__kicker { margin-bottom: 1rem; }
-  .resumo__body .h2 { max-width: 14ch; }
   .resumo__body .h2 a { transition: color var(--t-fast) var(--ease); }
   .resumo__body .h2 a:hover { color: var(--gold-soft); }
   .resumo__lead { color: var(--stone); margin-top: 1.2rem; max-width: 40ch; }
@@ -148,7 +147,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   /* Comparativo */
   .sec-head { margin-bottom: clamp(2rem, 4vw, 3rem); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
-  .sec-head .h2 { max-width: 20ch; text-wrap: balance; }
   .compare { border: 1px solid var(--line-ink); border-radius: var(--card-shape); overflow: hidden; }
   .compare__row { display: grid; grid-template-columns: 0.8fr repeat(4, 1fr); }
   .compare__row > span { padding: 1rem 1.15rem; border-bottom: 1px solid var(--line-ink-soft); border-right: 1px solid var(--line-ink-soft); font-size: 0.93rem; line-height: 1.45; }

@@ -140,13 +140,12 @@ const outros = modelos.filter((o) => o.slug !== m.slug);
 <style>
   /* Topo */
   .page-hero--lp { min-height: clamp(520px, 380px + 22vw, 680px); }
-  .lp__title { max-width: 20ch; text-wrap: balance; margin-top: 0.4rem; }
+  .lp__title { font-size: clamp(2.2rem, 1.4rem + 2.6vw, 3.6rem); margin-top: 0.4rem; }
   .page-hero--lp .page-hero__sub { max-width: 54ch; }
   .lp__cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.8rem; }
 
   /* Detalhamento */
   .lp-det__head { margin-bottom: clamp(2rem, 4vw, 3rem); }
-  .lp-det__head .h2 { max-width: 26ch; text-wrap: balance; }
   .lp-det__lists {
     display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(2rem, 5vw, 5rem);
     padding-block: clamp(1.75rem, 3vw, 2.5rem);

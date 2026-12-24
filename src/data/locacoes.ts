@@ -51,7 +51,7 @@ export const modelos: Modelo[] = [
     seoTitle: 'Salas corporativas prontas em Uberlândia | Arya Offices',
     seoDesc:
       'Sala corporativa pronta para alugar em Uberlândia, mobiliada e com condomínio, IPTU, água, energia e internet inclusos, no Polo Tecnológico Sul.',
-    h1: 'Salas corporativas prontas para alugar em Uberlândia',
+    h1: 'Salas corporativas prontas em Uberlândia',
     lead:
       'Sala privativa entregue pronta para uso como escritório ou sala de reuniões. A empresa entra e começa a trabalhar, sem obra e sem se preocupar com infraestrutura.',
     detalheTitulo: 'Sala pronta, com as contas do prédio inclusas',
@@ -173,7 +173,7 @@ export const modelos: Modelo[] = [
     seoTitle: 'Coworking em Uberlândia no Polo Tecnológico | Arya Offices',
     seoDesc:
       'Coworking no Polo Tecnológico Sul de Uberlândia: posições rotativas por mês ou por diária, com Wi‑Fi, climatização e áreas de convivência.',
-    h1: 'Coworking em Uberlândia, no Polo Tecnológico Sul',
+    h1: 'Coworking no Polo Tecnológico de Uberlândia',
     lead:
       'Posições de trabalho rotativas em área compartilhada, sem posição fixa. Contrate por mês ou por diária e trabalhe ao lado de empresas de tecnologia.',
     detalheTitulo: 'Trabalhe no Polo Tecnológico, sem posição fixa',
@@ -235,7 +235,7 @@ export const modelos: Modelo[] = [
     seoTitle: 'Sala de reunião e treinamento em Uberlândia | Arya Offices',
     seoDesc:
       'Alugue sala de reunião ou de treinamento por data e horário no Polo Tecnológico Sul de Uberlândia, com TV, Wi‑Fi e climatização.',
-    h1: 'Sala de reunião e treinamento para alugar em Uberlândia',
+    h1: 'Sala de reunião e treinamento em Uberlândia',
     lead:
       'Para reuniões, treinamentos e workshops, ou para reunir a equipe num dia de alinhamento ou imersão. Você reserva a data e o horário de que precisa.',
     detalheTitulo: 'Reserve a data e o horário de que precisa',

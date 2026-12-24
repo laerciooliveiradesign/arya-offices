@@ -180,8 +180,13 @@ body {
   line-height: 1.02;
   letter-spacing: -0.025em;
 }
+/* Títulos: uma linha sempre que couber. O balance só age quando a quebra é inevitável,
+   e evita palavra sozinha. Não usar <br> nem max-width para forçar quebra. */
+h1, h2, h3, .h1, .h2, .h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
 h1, .h1 { font-size: var(--fs-h1); font-weight: 300; line-height: 1.08; letter-spacing: -0.02em; }
 h2, .h2 { font-size: var(--fs-h2); font-weight: 300; line-height: 1.12; letter-spacing: -0.018em; }
+.h2--col { font-size: clamp(1.8rem, 1.3rem + 1.55vw, 2.6rem); } /* título em coluna estreita */
 h3, .h3 { font-size: var(--fs-h3); font-weight: 400; line-height: 1.2;  letter-spacing: -0.01em; }
 
 .lead { font-size: var(--fs-lead); font-weight: 300; line-height: 1.55; }

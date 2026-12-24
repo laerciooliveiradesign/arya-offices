@@ -15,7 +15,7 @@ const wa = 'https://api.whatsapp.com/send/?phone=5534997730688&text&type=phone_n
   <div class="container faq__grid">
     <header class="faq__head" data-reveal>
       <span class="kicker">Dúvidas</span>
-      <h2 class="h2 mt-2" id="faq-titulo">Perguntas frequentes</h2>
+      <h2 class="h2 h2--col mt-2" id="faq-titulo">Perguntas frequentes</h2>
       <p class="faq__lead">Não encontrou o que procurava? Fale com a gente.</p>
       <div class="faq__btns">
         <a class="btn" href={contato}>Agendar uma visita</a>
@@ -59,7 +59,7 @@ const wa = 'https://api.whatsapp.com/send/?phone=5534997730688&text&type=phone_n
   .faq__icon::after { transform: rotate(90deg); }
   .faq__item[open] .faq__icon::after { transform: rotate(0deg); }
   .faq__a { color: var(--stone); padding: 0 2.5rem 1.5rem 0; max-width: 66ch; font-size: 0.98rem; }
-  @media (max-width: 880px) {
+  @media (max-width: 1080px) {
     .faq__grid { grid-template-columns: 1fr; }
     .faq__head { position: static; }
   }
