@@ -26,7 +26,7 @@ const criterios = [
 ---
 <BaseLayout
   title="Arya Offices · Escritórios para empresas de tecnologia em Uberlândia"
-  description="No Polo Tecnológico Sul de Uberlândia, o Arya Offices oferece locação plug & play ou por m² para empresas de tecnologia. Flexibilidade, infraestrutura e conexão."
+  description="No Polo Tecnológico Sul de Uberlândia, o Arya Offices oferece salas prontas, lajes por m², coworking e salas de reunião para empresas de tecnologia."
   path="/"
 >
   <Header active="inicio" />
@@ -41,16 +41,16 @@ const criterios = [
       <div class="hero__veil" aria-hidden="true"></div>
 
       <div class="container hero__inner">
-        <p class="kicker" data-reveal>Polo Tecnológico Sul · Uberlândia · MG</p>
-        <h1 class="hero__title" data-reveal style="--reveal-delay:.08s">
+        <p class="kicker">Polo Tecnológico Sul · Uberlândia · MG</p>
+        <h1 class="hero__title">
           Onde empresas de tecnologia<br class="br-d" />
           encontram <strong>flexibilidade</strong> e <strong>conexão.</strong>
         </h1>
-        <p class="hero__sub lead" data-reveal style="--reveal-delay:.18s">
+        <p class="hero__sub lead">
           Escritórios de alto padrão para operar prontos ou personalizar
           por metro quadrado, no maior polo de tecnologia de Minas Gerais.
         </p>
-        <div class="hero__cta" data-reveal style="--reveal-delay:.28s">
+        <div class="hero__cta">
           <a class="btn" href="/contato">
             Agendar uma visita
             <svg viewBox="0 0 24 12" width="22" height="11" aria-hidden="true"><line x1="0" y1="6" x2="20" y2="6" stroke="currentColor" stroke-width="1"/><polyline points="15,1 21,6 15,11" fill="none" stroke="currentColor" stroke-width="1"/></svg>
@@ -90,7 +90,7 @@ const criterios = [
               </p>
               <div class="concept-card__foot">
                 <span class="concept-card__pav">Pavimentos 1 e 2</span>
-                <a class="concept-card__link" href="/locacoes">Ver o modelo <span aria-hidden="true">→</span></a>
+                <a class="concept-card__link" href="/locacoes/salas-corporativas">Ver o modelo <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </article>
@@ -108,7 +108,7 @@ const criterios = [
               </p>
               <div class="concept-card__foot">
                 <span class="concept-card__pav">Pavimentos 3, 4 e 5</span>
-                <a class="concept-card__link" href="/locacoes">Ver o modelo <span aria-hidden="true">→</span></a>
+                <a class="concept-card__link" href="/locacoes/lajes-corporativas">Ver o modelo <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </article>
@@ -255,10 +255,18 @@ const criterios = [
   .hero__veil {
     position: absolute; inset: 0; z-index: -1;
     background:
-      linear-gradient(90deg, rgba(14,6,6,0.82) 0%, rgba(14,6,6,0.42) 48%, rgba(14,6,6,0.28) 100%),
+      linear-gradient(90deg, rgba(14,6,6,0.88) 0%, rgba(14,6,6,0.68) 48%, rgba(14,6,6,0.24) 100%),
       linear-gradient(180deg, rgba(14,6,6,0.55) 0%, transparent 30%, rgba(14,6,6,0.7) 100%);
   }
+  @media (max-width: 880px) {
+    .hero__veil {
+      background: linear-gradient(180deg, rgba(14,6,6,0.55) 0%, rgba(14,6,6,0.5) 25%, rgba(14,6,6,0.82) 48%, rgba(14,6,6,0.92) 100%);
+    }
+  }
   .hero__inner { padding-block: clamp(3rem, 8vh, 6rem); width: 100%; }
+  /* Entrada só com movimento: o texto já nasce visível, sem esperar o script (velocidade) */
+  .hero__inner > * { animation: heroSobe 0.9s var(--ease) backwards; }
+  @keyframes heroSobe { from { transform: translateY(18px); } to { transform: none; } }
   .hero__title {
     font-size: clamp(2rem, 1.3rem + 2.9vw, 3.7rem);
     font-weight: 300;
@@ -267,7 +275,7 @@ const criterios = [
     margin-top: 1.5rem;
   }
   .hero__title strong { font-weight: 600; color: var(--gold); }
-  .hero__sub { margin-top: 1.75rem; max-width: 60ch; color: var(--stone); text-wrap: balance; }
+  .hero__sub { margin-top: 1.75rem; max-width: 60ch; color: var(--cream); font-weight: 400; text-wrap: balance; }
   .br-d { display: inline; }
   .hero__cta { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
 

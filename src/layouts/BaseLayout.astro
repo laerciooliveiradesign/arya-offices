@@ -1,4 +1,7 @@
 ---
+// Jost (oficial da marca) servida pelo próprio site: mais rápida e sem chamada ao Google
+import '@fontsource-variable/jost/wght.css';
+import '@fontsource-variable/jost/wght-italic.css';
 import '../styles/global.css';
 import Tracking from '../components/Tracking.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
@@ -9,6 +12,8 @@ interface Props {
   ogImage?: string;
   /** Caminho canônico relativo, ex: "/sobre" */
   path?: string;
+  /** Trilha da página depois de Início, ex: [{ nome: 'Locações', path: '/locacoes' }] */
+  trilha?: { nome: string; path: string }[];
 }
 
 const {
@@ -16,12 +21,60 @@ const {
   description = 'Onde empresas de tecnologia encontram flexibilidade e conexão. Locação plug & play ou por m² no Polo Tecnológico Sul de Uberlândia.',
   ogImage = '/assets/og-image.jpg',
   path = '',
+  trilha = [],
 } = Astro.props;
 
 const site = 'https://aryaoffices.com.br';
 const canonical = `${site}${path}`;
 const ogImageAbs = ogImage.startsWith('http') ? ogImage : `${site}${ogImage}`;
 const year = new Date().getFullYear();
+
+// Dados estruturados: o Arya é sempre a mesma entidade (@id) em todas as páginas
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'LocalBusiness',
+      '@id': `${site}/#arya`,
+      name: 'Arya Offices',
+      description:
+        'Edifício corporativo para empresas de base tecnológica no Polo Tecnológico Sul de Uberlândia, com salas prontas, lajes por m², coworking e salas de reunião.',
+      url: `${site}/`,
+      telephone: '+5534997730688',
+      email: 'contato@aryaoffices.com.br',
+      image: `${site}/assets/og-image.jpg`,
+      logo: `${site}/assets/logo.svg`,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Rua da Carioca, 3.000 (Rua 02, nº 60), Loteamento Fechado Polo Tecnológico, Bairro Gávea',
+        addressLocality: 'Uberlândia',
+        addressRegion: 'MG',
+        postalCode: '38411-876',
+        addressCountry: 'BR',
+      },
+      sameAs: ['https://www.instagram.com/aryaoffices/', 'https://www.linkedin.com/company/arya-offices/'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site}/#site`,
+      name: 'Arya Offices',
+      url: `${site}/`,
+      inLanguage: 'pt-BR',
+      publisher: { '@id': `${site}/#arya` },
+    },
+    ...(trilha.length
+      ? [{
+          '@type': 'BreadcrumbList',
+          itemListElement: [{ nome: 'Início', path: '/' }, ...trilha].map((t, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: t.nome,
+            item: `${site}${t.path}`,
+          })),
+        }]
+      : []),
+  ],
+};
 ---
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -44,8 +97,12 @@ const year = new Date().getFullYear();
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={ogImageAbs} />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  {ogImage === '/assets/og-image.jpg' && (
+    <Fragment>
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+    </Fragment>
+  )}
   <meta property="og:image:alt" content="Arya Offices · Polo Tecnológico Sul, Uberlândia/MG" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="Arya Offices" />
@@ -59,35 +116,8 @@ const year = new Date().getFullYear();
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
 
-  <!-- Fonts: Jost (oficial da marca) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap"
-    rel="stylesheet"
-  />
-
   <!-- Schema.org -->
-  <script type="application/ld+json" set:html={JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'Arya Offices',
-    description,
-    url: site,
-    telephone: '+5534997730688',
-    image: `${site}/assets/og-image.jpg`,
-    logo: `${site}/assets/logo.svg`,
-    email: 'contato@aryaoffices.com.br',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Rua da Carioca, 3.000 (Rua 02, nº 60), Loteamento Fechado Polo Tecnológico, Bairro Gávea',
-      addressLocality: 'Uberlândia',
-      addressRegion: 'MG',
-      postalCode: '38411-876',
-      addressCountry: 'BR',
-    },
-    sameAs: ['https://www.instagram.com/aryaoffices/'],
-  })} />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
   <!-- Dados estruturados extras da página (ex.: FAQPage em /locacoes) -->
   <slot name="head" />

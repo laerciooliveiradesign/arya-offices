@@ -30,8 +30,9 @@ const hostname = (url: string) => url.replace(/^https?:\/\//, '').replace(/^www\
 ---
 <BaseLayout
   title="Empresas · Arya Offices | Quem trabalha no Arya"
-  description="Conheça as empresas de tecnologia que ocupam o Arya Offices, no Polo Tecnológico Sul de Uberlândia: inteligência artificial, dados, gestão, vendas e serviços de TI."
+  description="Conheça as empresas de tecnologia que ocupam o Arya Offices, no Polo Tecnológico Sul de Uberlândia: IA, dados, gestão, vendas e serviços de TI."
   path="/empresas"
+  trilha={[{ nome: 'Empresas', path: '/empresas' }]}
 >
   <Header active="empresas" />
 
@@ -129,11 +130,6 @@ const hostname = (url: string) => url.replace(/^https?:\/\//, '').replace(/^www\
 <style>
   /* Hero compacto: título em uma linha e, embaixo, a faixa com os segmentos */
   .page-hero--emp { min-height: clamp(420px, 300px + 22vw, 560px); }
-  .page-hero--emp .page-hero__veil {
-    background:
-      linear-gradient(180deg, rgba(14,6,6,0.6) 0%, rgba(14,6,6,0.45) 40%, rgba(14,6,6,0.92) 100%),
-      linear-gradient(90deg, rgba(14,6,6,0.35) 0%, transparent 60%);
-  }
   .hero-emp { display: flex; flex-direction: column; gap: clamp(2rem, 4vw, 3rem); }
   .seg-index { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-cream); }
   .seg-index__item {

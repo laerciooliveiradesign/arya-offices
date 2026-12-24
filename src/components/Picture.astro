@@ -1,4 +1,7 @@
 ---
+import { existsSync } from 'node:fs';
+import sharp from 'sharp';
+
 /**
  * <Picture> · renderiza <picture> com fonte WebP + fallback JPG.
  * Assume que existe /assets/fotos/{name}.webp e /assets/fotos/{name}.jpg
@@ -31,16 +34,25 @@ const {
 } = Astro.props;
 
 const base = `/assets/fotos/${name}`;
+
+// Versões menores para o celular (geradas por `npm run fotos`), quando existem
+const local = `public${base}`;
+const { width: real } = await sharp(`${local}.webp`).metadata();
+const srcset = [
+  ...[800, 1200].filter((w) => existsSync(`${local}-${w}.webp`)).map((w) => `${base}-${w}.webp ${w}w`),
+  `${base}.webp ${real}w`,
+].join(', ');
+// Fundo de tela cheia no celular é mais alto que largo: pede uma foto maior que a largura da tela
+const tamanhos = sizes ?? (eager ? '(max-width: 880px) 150vw, 100vw' : '(max-width: 880px) 92vw, 640px');
 ---
 <picture>
-  <source srcset={`${base}.webp`} type="image/webp" />
+  <source srcset={srcset} sizes={tamanhos} type="image/webp" />
   <img
     src={`${base}.jpg`}
     alt={alt}
     width={width}
     height={height}
     class={className}
-    sizes={sizes}
     loading={eager ? 'eager' : 'lazy'}
     decoding={eager ? 'sync' : 'async'}
     fetchpriority={eager ? 'high' : 'auto'}

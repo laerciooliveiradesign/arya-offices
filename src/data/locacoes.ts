@@ -50,7 +50,7 @@ export const modelos: Modelo[] = [
     info: 'Pronto para operar',
     seoTitle: 'Salas corporativas prontas em Uberlândia | Arya Offices',
     seoDesc:
-      'Sala corporativa pronta para alugar em Uberlândia, mobiliada e com condomínio, IPTU, água, energia e internet inclusos. Polo Tecnológico Sul, para empresas de tecnologia.',
+      'Sala corporativa pronta para alugar em Uberlândia, mobiliada e com condomínio, IPTU, água, energia e internet inclusos, no Polo Tecnológico Sul.',
     h1: 'Salas corporativas prontas para alugar em Uberlândia',
     lead:
       'Sala privativa entregue pronta para uso como escritório ou sala de reuniões. A empresa entra e começa a trabalhar, sem obra e sem se preocupar com infraestrutura.',
@@ -122,8 +122,8 @@ export const modelos: Modelo[] = [
     info: 'Sob medida',
     seoTitle: 'Lajes corporativas por m² em Uberlândia | Arya Offices',
     seoDesc:
-      'Lajes corporativas por m², entregues sem acabamento para a sua empresa personalizar, no Polo Tecnológico Sul de Uberlândia. Exclusivo para empresas de base tecnológica.',
-    h1: 'Lajes corporativas por m² em Uberlândia',
+      'Lajes corporativas por m², entregues sem acabamento para personalizar, no Polo Tecnológico Sul de Uberlândia. Para empresas de base tecnológica.',
+    h1: 'Lajes corporativas por\u00a0m² em Uberlândia',
     lead:
       'Locação tradicional de lajes corporativas por m². Espaços sem acabamento, para que cada empresa personalize de acordo com sua cultura, identidade visual e necessidades.',
     detalheTitulo: 'Um espaço para montar do seu jeito',
