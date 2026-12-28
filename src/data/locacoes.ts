@@ -148,7 +148,7 @@ export const modelos: Modelo[] = [
     fotos: [
       { name: 'm2-home', label: 'Planta ampla', alt: 'Laje corporativa ampla e sem divisórias, entregue sem acabamento' },
       { name: 'laje-vista', label: 'Vista da laje', alt: 'Laje corporativa vazia, com janelas em dois lados e vista para a cidade', vertical: true },
-      { name: 'laje-elevadores', label: 'Laje do 5º andar', alt: 'Laje corporativa no 5º andar, com dois elevadores e teto de concreto aparente' },
+      { name: 'laje-elevadores', label: 'Hall do andar', alt: 'Laje corporativa no 5º andar, com dois elevadores e teto de concreto aparente' },
     ],
     cta: 'Quero uma laje por m²',
     faq: [
