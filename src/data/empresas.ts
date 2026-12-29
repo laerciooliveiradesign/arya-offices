@@ -41,8 +41,8 @@ export const segmentos: Segmento[] = [
   },
   {
     id: 'servicos',
-    titulo: 'Serviços de TI, energia e agro',
-    descricao: 'Desenvolvimento de software, engenharia e facilities, energia solar e tecnologia para o campo.',
+    titulo: 'Tecnologia, energia e agro',
+    descricao: 'Hub de inovação, meios de pagamento, videoconferência, energia solar e tecnologia para o campo.',
   },
 ];
 
@@ -123,7 +123,8 @@ export const empresas: Empresa[] = [
     nome: 'Venter',
     slug: 'venter',
     segmento: 'gestao',
-    resumo: 'Consultoria em gestão empresarial.',
+    resumo:
+      'Agência de vendas: consultoria em processos comerciais, terceirização comercial e treinamento de equipes.',
     site: 'https://ventervendas.com/site',
     logo: { w: 640, h: 112 },
   },
@@ -176,12 +177,12 @@ export const empresas: Empresa[] = [
     selo: 'No Arya enquanto conclui a sede própria',
   },
 
-  // ── Serviços de TI, energia e agro
+  // ── Tecnologia, energia e agro
   {
     nome: 'Biopayments',
     slug: 'biopayments',
     segmento: 'servicos',
-    resumo: 'Desenvolvimento de software e consultoria em tecnologia da informação.',
+    resumo: 'Tecnologia de pagamentos: gateway, máquinas de cartão, Pix e plataforma de vendas.',
     site: 'https://biopayments.com.br',
     logo: { w: 640, h: 116 },
   },
@@ -199,7 +200,7 @@ export const empresas: Empresa[] = [
     slug: 'mti',
     segmento: 'servicos',
     resumo:
-      'Engenharia e facilities: manutenção de geradores, motores e baterias, obras e estruturas metálicas.',
+      'Minas Tecnologia e Inovação: hub que conecta startups, empresas e investidores, com programas de aceleração e consultoria em inovação.',
     site: 'https://mti.work',
     logo: { w: 427, h: 220 },
   },
@@ -215,7 +216,8 @@ export const empresas: Empresa[] = [
     nome: 'Techsphere',
     slug: 'techsphere',
     segmento: 'servicos',
-    resumo: 'Desenvolvimento de software.',
+    resumo:
+      'Soluções para salas de videoconferência, CFTV e equipamentos multimídia para empresas e escolas.',
     site: 'https://techsphereit.com.br',
     logo: { w: 640, h: 80 },
   },
