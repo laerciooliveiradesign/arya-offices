@@ -124,6 +124,7 @@ export const empresas: Empresa[] = [
     slug: 'venter',
     segmento: 'gestao',
     resumo: 'Consultoria em gestão empresarial.',
+    site: 'https://ventervendas.com/site',
     logo: { w: 640, h: 112 },
   },
 
@@ -181,6 +182,7 @@ export const empresas: Empresa[] = [
     slug: 'biopayments',
     segmento: 'servicos',
     resumo: 'Desenvolvimento de software e consultoria em tecnologia da informação.',
+    site: 'https://biopayments.com.br',
     logo: { w: 640, h: 116 },
   },
   {
@@ -198,6 +200,7 @@ export const empresas: Empresa[] = [
     segmento: 'servicos',
     resumo:
       'Engenharia e facilities: manutenção de geradores, motores e baterias, obras e estruturas metálicas.',
+    site: 'https://mti.work',
     logo: { w: 427, h: 220 },
   },
   {
@@ -205,6 +208,7 @@ export const empresas: Empresa[] = [
     slug: 'solare',
     segmento: 'servicos',
     resumo: 'Instalação de sistemas de energia solar com baterias.',
+    site: 'https://solare.eng.br',
     logo: { w: 640, h: 145 },
   },
   {
@@ -212,6 +216,7 @@ export const empresas: Empresa[] = [
     slug: 'techsphere',
     segmento: 'servicos',
     resumo: 'Desenvolvimento de software.',
+    site: 'https://techsphereit.com.br',
     logo: { w: 640, h: 80 },
   },
 ];
