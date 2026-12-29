@@ -97,12 +97,6 @@ export const empresas: Empresa[] = [
     logo: { w: 640, h: 128 },
   },
   {
-    nome: 'L&P Gestão de Negócios',
-    slug: 'lp-gestao',
-    segmento: 'gestao',
-    resumo: 'Serviços de escritório e apoio administrativo para empresas.',
-  },
-  {
     nome: 'Neuon',
     slug: 'neuon',
     segmento: 'gestao',
